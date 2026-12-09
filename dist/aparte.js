@@ -3453,13 +3453,13 @@ function Vh(n, e) {
     }
   return t;
 }
-function At(n) {
+function kt(n) {
   return n.type === "tool_call" ? !Uh.has(n.status) : n.isStreaming === !1;
 }
 function Qh(n, e) {
-  if (At(n)) return e;
+  if (kt(n)) return e;
   const t = { ...n, ...e };
-  if (At(t)) {
+  if (kt(t)) {
     const s = ks(n)?.endedAt;
     return { ...e, ...os(n, { endedAt: s ?? Date.now() }) };
   }
@@ -3484,7 +3484,7 @@ function Xh(n) {
     return t - e;
 }
 function Yh(n) {
-  return At(n) ? {} : os(n, { endedAt: Date.now() });
+  return kt(n) ? {} : os(n, { endedAt: Date.now() });
 }
 function Bs(n) {
   return {
@@ -3496,7 +3496,7 @@ function Zl(n) {
   return n != null && n !== "streaming" && n !== "pending";
 }
 function Zh(n) {
-  return n.filter((e) => !At(e)).map((e) => e.id);
+  return n.filter((e) => !kt(e)).map((e) => e.id);
 }
 function Kn(n) {
   if (!n.segments?.length) return { ...n };
@@ -3577,7 +3577,7 @@ class np {
     return r;
   }
 }
-const qs = (n, e) => n.length + (e.html?.length ?? 0), Ye = /* @__PURE__ */ new WeakMap(), pi = /* @__PURE__ */ new WeakMap(), co = /* @__PURE__ */ new WeakMap(), uo = /* @__PURE__ */ new WeakMap(), ho = /* @__PURE__ */ new WeakMap(), nc = /* @__PURE__ */ new WeakMap(), sc = /* @__PURE__ */ new WeakMap(), rc = /* @__PURE__ */ new WeakMap(), po = /* @__PURE__ */ new WeakSet(), fo = /* @__PURE__ */ new WeakSet(), Hs = /* @__PURE__ */ new WeakMap(), go = /* @__PURE__ */ new WeakMap(), Pn = /* @__PURE__ */ new WeakMap();
+const qs = (n, e) => n.length + (e.html?.length ?? 0), Ze = /* @__PURE__ */ new WeakMap(), pi = /* @__PURE__ */ new WeakMap(), co = /* @__PURE__ */ new WeakMap(), uo = /* @__PURE__ */ new WeakMap(), ho = /* @__PURE__ */ new WeakMap(), nc = /* @__PURE__ */ new WeakMap(), sc = /* @__PURE__ */ new WeakMap(), rc = /* @__PURE__ */ new WeakMap(), po = /* @__PURE__ */ new WeakSet(), fo = /* @__PURE__ */ new WeakSet(), Hs = /* @__PURE__ */ new WeakMap(), go = /* @__PURE__ */ new WeakMap(), Pn = /* @__PURE__ */ new WeakMap();
 function sp(n) {
   let e = co.get(n);
   return e || (e = new np(), co.set(n, e)), e;
@@ -3617,7 +3617,7 @@ function ic(n) {
   return typeof n?.then == "function";
 }
 function cp(n) {
-  return n.closest("pre") ?? Ye.get(n)?.drawing ?? n;
+  return n.closest("pre") ?? Ze.get(n)?.drawing ?? n;
 }
 function dp(n) {
   return n.closest("pre") ?? n.parentElement ?? n;
@@ -3648,7 +3648,7 @@ function up(n, e, t) {
   }
   (!s.has(e) || t === void 0) && s.set(e, t);
 }
-let mt = null;
+let _t = null;
 function oc(n) {
   for (let e = n.parentElement; e; e = e.parentElement) {
     const t = getComputedStyle(e).overflowY;
@@ -3659,11 +3659,11 @@ function oc(n) {
 function hp(n) {
   if (!n.isConnected) return;
   const e = oc(n), t = e ? e.getBoundingClientRect().top + (parseFloat(getComputedStyle(e).scrollPaddingTop) || 0) : 0;
-  mt = { scroller: e, top: t };
+  _t = { scroller: e, top: t };
   try {
     Kt(n, rc.get(n) ?? {});
   } finally {
-    mt = null;
+    _t = null;
   }
 }
 function pp(n, e) {
@@ -3695,7 +3695,7 @@ function pn(n, e, t, s, r, i, o = !0) {
     Ut(e, r.open);
     return;
   }
-  const a = mt ? dp(e) : null, l = a ? a.getBoundingClientRect() : null, c = Ye.get(e);
+  const a = _t ? dp(e) : null, l = a ? a.getBoundingClientRect() : null, c = Ze.get(e);
   let d = c?.drawing;
   if (d || (d = document.createElement("span"), d.className = _n, r.display && d.setAttribute("data-aparte-display", ""), s.bare ? d.setAttribute("data-aparte-bare", "") : d.setAttribute("dir", "ltr"), e.after(d), pi.set(d, e), e.parentElement?.tagName === "PRE" && e.parentElement.setAttribute(tc, "")), c?.entry !== t || d.childNodes.length === 0) {
     let u = o ? ho.get(n) : void 0;
@@ -3713,18 +3713,18 @@ function pn(n, e, t, s, r, i, o = !0) {
     }
     u && (c && c.entry !== t && u.get(c.entry)?.drawing === d && u.delete(c.entry), u.set(t, { drawing: d, owner: e }));
   }
-  if (e.hidden = !0, e.style.setProperty("display", "none"), e.classList.remove(ec), Ye.set(e, { renderer: s, key: i, drawing: d, entry: t, ctx: r }), a && l && mt) {
+  if (e.hidden = !0, e.style.setProperty("display", "none"), e.classList.remove(ec), Ze.set(e, { renderer: s, key: i, drawing: d, entry: t, ctx: r }), a && l && _t) {
     const u = a.getBoundingClientRect().height - l.height;
-    u > 0 && l.bottom <= mt.top && (mt.scroller ? mt.scroller.scrollTop += u : window.scrollBy(0, u));
+    u > 0 && l.bottom <= _t.top && (_t.scroller ? _t.scroller.scrollTop += u : window.scrollBy(0, u));
   }
 }
 function Ut(n, e) {
-  const t = Ye.get(n);
-  t && (t.drawing.remove(), Ye.delete(n)), n.parentElement?.tagName === "PRE" && n.parentElement.removeAttribute(tc), n.hidden = !1, n.style.removeProperty("display"), n.classList.toggle(ec, e);
+  const t = Ze.get(n);
+  t && (t.drawing.remove(), Ze.delete(n)), n.parentElement?.tagName === "PRE" && n.parentElement.removeAttribute(tc), n.hidden = !1, n.style.removeProperty("display"), n.classList.toggle(ec, e);
 }
 function fp(n, e, t, s, r, i) {
   const o = lp(t, s);
-  let a = Ye.get(e);
+  let a = Ze.get(e);
   if (a && a.renderer === t && a.key === o && a.drawing.childNodes.length > 0) return;
   const l = sp(t), c = l.get(o);
   if (c) {
@@ -3733,7 +3733,7 @@ function fp(n, e, t, s, r, i) {
   }
   if (!a && !i) {
     const f = nc.get(n)?.get(r);
-    f && s.source.startsWith(f.source) && pn(n, e, f, t, s, null), a = Ye.get(e);
+    f && s.source.startsWith(f.source) && pn(n, e, f, t, s, null), a = Ze.get(e);
   }
   if (t.lazy && !i && !a && pp(e, n)) return;
   const d = rp(t), u = d.get(o);
@@ -3759,7 +3759,7 @@ function fp(n, e, t, s, r, i) {
 }
 function gp(n, e, t, s, r) {
   const i = mo(nc, n), o = i.get(r);
-  o && s.source.startsWith(o.source) ? Ye.get(e)?.entry !== o && pn(n, e, o, t, s, null) : (i.delete(r), Ut(e, !0));
+  o && s.source.startsWith(o.source) ? Ze.get(e)?.entry !== o && pn(n, e, o, t, s, null) : (i.delete(r), Ut(e, !0));
   const a = mo(sc, n);
   if (a.get(r) === s.source) return;
   a.set(r, s.source);
@@ -3799,7 +3799,7 @@ function Kt(n, e = {}) {
   i.forEach((a, l) => {
     const c = ip(a);
     if (!c || r && c !== r) return;
-    const d = N(s ? a : n), u = d.getCodeLanguageRenderer(c), h = Ye.get(a);
+    const d = N(s ? a : n), u = d.getCodeLanguageRenderer(c), h = Ze.get(a);
     if (s && (!h || h.key === null)) return;
     if (!u) {
       h && Ut(a, !1);
@@ -3824,7 +3824,7 @@ function ac(n) {
 }
 function _p(n) {
   for (const e of Array.from(n.querySelectorAll(`.${_n}`))) {
-    const t = pi.get(e), s = t ? Ye.get(t) : void 0;
+    const t = pi.get(e), s = t ? Ze.get(t) : void 0;
     if (s)
       try {
         s.renderer.relabel?.(e, s.ctx);
@@ -4646,16 +4646,16 @@ function bf(n, e, t, s) {
   } else if (n._aparteSmd) {
     const i = n._aparteSmd, o = t.slice(i.written);
     if (o && (i.renderer.write(o), i.written = t.length), i.renderer.end(), n._aparteSmd = void 0, !Lo()) {
-      ac(e), gc(e), e.innerHTML = r.sanitizeHtml(e.innerHTML), Zt.set(e, { content: t, config: r, version: Qe(r), writer: "parser" });
+      ac(e), gc(e), e.innerHTML = r.sanitizeHtml(e.innerHTML), Zt.set(e, { content: t, config: r, version: Xe(r), writer: "parser" });
       return;
     }
   } else {
     n._aparteSmd === null && (n._aparteSmd = void 0);
     const i = Zt.get(e);
-    if (i?.content === t && (i.writer === "parser" && !Lo() || i.writer === "markdown" && i.config === r && i.version === Qe(r)))
+    if (i?.content === t && (i.writer === "parser" && !Lo() || i.writer === "markdown" && i.config === r && i.version === Xe(r)))
       return;
   }
-  e.innerHTML = r.renderMarkdown(t), s ? Zt.delete(e) : Zt.set(e, { content: t, config: r, version: Qe(r), writer: "markdown" });
+  e.innerHTML = r.renderMarkdown(t), s ? Zt.delete(e) : Zt.set(e, { content: t, config: r, version: Xe(r), writer: "markdown" });
 }
 function Rr(n) {
   if (!N().hasHighlightProvider()) return;
@@ -4713,7 +4713,7 @@ const yf = 24;
 function Ir(n) {
   if (n.label && n.label !== "Thinking") return n.label;
   const e = N();
-  if (!At(n)) return e.t("thinking");
+  if (!kt(n)) return e.t("thinking");
   const s = n.showDuration ?? e.getSegmentDefaults("thinking")?.showDuration === !0 ? Xh(n) : void 0;
   return s === void 0 ? e.t("thought") : e.t("thoughtFor").replace("{duration}", () => Ac(s, e.getLocale().tag || void 0));
 }
@@ -5003,7 +5003,7 @@ function Ec(n, e) {
   }
 }
 const Ho = /* @__PURE__ */ new WeakSet();
-function yt(n, e) {
+function wt(n, e) {
   for (const t of e.getToolLineProviders())
     try {
       const s = t(n);
@@ -5013,7 +5013,7 @@ function yt(n, e) {
     }
 }
 const zt = (n) => typeof n == "string" ? n.trim() : "";
-function wi(n, e, t = yt(n, e)) {
+function wi(n, e, t = wt(n, e)) {
   const s = n.toolCall?.name ?? "tool", r = e.getToolDisplay(s)?.label;
   if (r !== void 0)
     try {
@@ -5024,10 +5024,10 @@ function wi(n, e, t = yt(n, e)) {
   const i = zt(t?.label);
   return i ? { text: i, isLabel: !0 } : { text: s, isLabel: !1 };
 }
-function Rf(n, e, t = yt(n, e)) {
+function Rf(n, e, t = wt(n, e)) {
   return Tc(n, e, t).text;
 }
-function Tc(n, e, t = yt(n, e)) {
+function Tc(n, e, t = wt(n, e)) {
   const s = e.getToolSummary(n.toolCall?.name ?? "");
   if (s)
     try {
@@ -5367,7 +5367,7 @@ const fn = {
       const r = t.render(n);
       return r instanceof HTMLElement && (dn.set(r, t), Yn.set(r, t)), r || Xo(n);
     }
-    const s = yt(n, N());
+    const s = wt(n, N());
     return Zo(n, js(n, s), s);
   },
   /**
@@ -5387,7 +5387,7 @@ const fn = {
       s.relabel?.(n, e);
       return;
     }
-    const r = yt(e, t), i = n.querySelector(".aparte-tool-icon");
+    const r = wt(e, t), i = n.querySelector(".aparte-tool-icon");
     i && (i.innerHTML = qc(e)), Ko(n, e, r), zo(n, e, r), Go(n, e, r), Fo(n, e, r), Ks(n, r, !1);
     const o = n.querySelector('[data-part="input"] .aparte-tool-part-label');
     o && (o.textContent = t.t("toolInput")), n.querySelector('[data-part="input"] .aparte-tool-part-body')?.setAttribute("aria-label", t.t("toolInput"));
@@ -5436,7 +5436,7 @@ const fn = {
       o(fn.render(e));
       return;
     }
-    const a = yt(e, N()), l = js(e, a, n), c = l.kind === "parts" ? Ic(e) : "", d = l.kind === "parts" ? Pr(e) : null, u = l.kind === "body" || !!c || !!d, h = !!Dr(n), p = $r(n), f = !!p && p !== n;
+    const a = wt(e, N()), l = js(e, a, n), c = l.kind === "parts" ? Ic(e) : "", d = l.kind === "parts" ? Pr(e) : null, u = l.kind === "body" || !!c || !!d, h = !!Dr(n), p = $r(n), f = !!p && p !== n;
     if (u !== !!p || u && l.kind === "body" !== h || u && f !== !!Ts(a)) {
       const g = p?.open, _ = o(Zo(e, l, a)), A = _ && g !== void 0 ? $r(_) : null;
       A && g !== void 0 && (A.open = g);
@@ -5452,7 +5452,7 @@ const fn = {
   },
   setup: (n, e) => {
     const s = N().isToolHidden(e.toolCall?.name ?? "tool") ? void 0 : N().getToolRenderer(e.toolCall?.name);
-    s && Yn.set(n, s), !Mt(n) && (s || (Ks(n, yt(e, N()), !1), Df(n)), Pc(n), Uo(n), s && dn.set(n, s), s?.setup?.(n, e));
+    s && Yn.set(n, s), !Mt(n) && (s || (Ks(n, wt(e, N()), !1), Df(n)), Pc(n), Uo(n), s && dn.set(n, s), s?.setup?.(n, e));
   },
   /**
    * The row leaves for good: the registered renderer that drew it, if any, cleans up. A
@@ -5536,27 +5536,27 @@ const Vs = (n) => N().getActivityRenderer(n.activityType) ?? null, gn = {
     }
   }
 }, ta = /* @__PURE__ */ new WeakMap();
-function kt(n) {
+function St(n) {
   let e = ta.get(n);
   return e || (e = { renderers: /* @__PURE__ */ new Map(), defaultsInstalled: !1, defaultsDeclined: !1 }, ta.set(n, e)), e;
 }
 function Hf(n) {
-  const e = kt(n);
+  const e = St(n);
   if (n === Te || e.defaultsDeclined) return e.renderers;
-  const t = new Map(kt(Te).renderers);
+  const t = new Map(St(Te).renderers);
   for (const [s, r] of e.renderers) t.set(s, r);
   return t;
 }
-let ht = null;
+let pt = null;
 function Ff(n, e = N()) {
-  const t = kt(e);
+  const t = St(e);
   t.renderers.get(n.type) !== n && (t.renderers.set(n.type, n), Si(e), $t(e));
 }
 function Wf(n = N()) {
-  kt(n).defaultsDeclined = !0;
+  St(n).defaultsDeclined = !0;
 }
 function Uf(n = N()) {
-  const e = kt(n);
+  const e = St(n);
   if (!(e.defaultsInstalled || e.defaultsDeclined)) {
     e.defaultsInstalled = !0;
     for (const t of Wc)
@@ -5570,14 +5570,14 @@ function na(n, e = N()) {
 const Dn = /* @__PURE__ */ new Set();
 function Si(n = N()) {
   if (typeof document > "u") return;
-  (!ht || !ht.isConnected) && (ht = document.createElement("style"), ht.id = "aparte-renderer-styles", document.head.appendChild(ht), ht.textContent = Array.from(Dn).join(`
+  (!pt || !pt.isConnected) && (pt = document.createElement("style"), pt.id = "aparte-renderer-styles", document.head.appendChild(pt), pt.textContent = Array.from(Dn).join(`
 `));
   let e = !1;
-  for (const t of kt(n).renderers.values()) {
+  for (const t of St(n).renderers.values()) {
     const s = t.getStyles?.();
     !s || Dn.has(s) || (Dn.add(s), e = !0);
   }
-  e && (ht.textContent = Array.from(Dn).join(`
+  e && (pt.textContent = Array.from(Dn).join(`
 `));
 }
 const sa = /* @__PURE__ */ new WeakMap();
@@ -5591,7 +5591,7 @@ function Fc(n, e) {
   r.id = s, r.textContent = t, document.head.appendChild(r);
 }
 function zf(n = N()) {
-  const e = kt(n);
+  const e = St(n);
   e.defaultsInstalled = !0;
   for (const t of Wc)
     e.renderers.has(t.type) || Ff(t, n);
@@ -5772,7 +5772,11 @@ function Qs(n) {
         f(E.toolCallId, E.cause ? { status: "aborted", abortCause: E.cause } : { status: "aborted" });
         break;
       case "tool-failed":
-        f(E.toolCallId, { status: "failed", result: E.error });
+        f(E.toolCallId, {
+          status: "failed",
+          result: E.error,
+          ...E.structuredResult !== void 0 ? { structuredResult: E.structuredResult } : {}
+        });
         break;
       case "turn-limit-exceeded":
         E.scope === "global" ? e.addSegment?.({
@@ -5920,9 +5924,9 @@ function Xs(n) {
   }
   return (r, i) => e || i && (s.has(i.origin) || t && i.origin === jf()) ? "load" : "hold";
 }
-const wt = /^[\u0000- ]*$/;
+const At = /^[\u0000- ]*$/;
 function Qf(n, e, t) {
-  if (wt.test(e)) return "load";
+  if (At.test(e)) return "load";
   const s = Ci(e);
   if (s) {
     if (s.protocol === "data:" || s.protocol === "blob:") return "load";
@@ -6013,7 +6017,7 @@ function tg(n, e, t) {
   return !n || !Vc.test(n) ? n : typeof document > "u" ? lg(n, e, t) : ng(n, e, t);
 }
 function Qc(n, e, t) {
-  const s = e === void 0 ? [] : zc(e), r = wt.test(n) ? s[0]?.url : n;
+  const s = e === void 0 ? [] : zc(e), r = At.test(n) ? s[0]?.url : n;
   if (r === void 0) return null;
   const i = t(r);
   if (i !== "load") return { decision: i, address: r, srcset: null };
@@ -6021,10 +6025,10 @@ function Qc(n, e, t) {
   return { decision: i, address: r, srcset: o.length ? Gc(o) : null };
 }
 function Xc(n, e, t) {
-  if (!wt.test(n) && t(n) !== "load") return !1;
-  if (e === void 0) return wt.test(n) ? !1 : null;
+  if (!At.test(n) && t(n) !== "load") return !1;
+  if (e === void 0) return At.test(n) ? !1 : null;
   const s = zc(e).filter((r) => t(r.url) === "load");
-  return s.length ? Gc(s) : wt.test(n) ? !1 : null;
+  return s.length ? Gc(s) : At.test(n) ? !1 : null;
 }
 function ng(n, e, t) {
   const s = document.createElement("template");
@@ -6036,7 +6040,7 @@ function ng(n, e, t) {
     return c.innerHTML = l, c.content;
   };
   for (const l of Array.from(r.querySelectorAll(eg))) {
-    const c = l.getAttribute("data-aparte-image") ?? "", d = l.getAttribute("data-aparte-image-alt") ?? "", u = wt.test(c) ? "drop" : e(c);
+    const c = l.getAttribute("data-aparte-image") ?? "", d = l.getAttribute("data-aparte-image-alt") ?? "", u = At.test(c) ? "drop" : e(c);
     o = !0, u === "drop" ? l.remove() : l.replaceWith(a(u === "load" ? Kc(c, d) : hs(c, d, i ??= t(), !!l.parentElement?.closest("a"))));
   }
   for (const l of Array.from(r.querySelectorAll("source"))) {
@@ -6124,7 +6128,7 @@ function lg(n, e, t) {
     if ((p === "a" || p === "span") && _("data-aparte-image") !== void 0) {
       const A = ag(s, p, m);
       A >= 0 ? a = A : p === "a" && (l += 1);
-      const C = _("data-aparte-image") ?? "", R = _("data-aparte-image-alt") ?? "", v = wt.test(C) ? "drop" : e(C);
+      const C = _("data-aparte-image") ?? "", R = _("data-aparte-image-alt") ?? "", v = At.test(C) ? "drop" : e(C);
       v === "load" ? o += Kc(C, R) : v === "hold" && (o += hs(C, R, i ??= t(), l > 0));
       continue;
     }
@@ -6302,7 +6306,7 @@ class aa {
   }
 }
 let la = !1;
-const pt = {
+const ft = {
   copy: !1,
   retry: !1,
   edit: !1,
@@ -6313,11 +6317,11 @@ const pt = {
   filePreview: !1
 }, ca = () => {
 }, Jc = /* @__PURE__ */ new WeakMap();
-function Qe(n) {
+function Xe(n) {
   return Jc.get(n) ?? 0;
 }
 function Pe(n) {
-  Jc.set(n, Qe(n) + 1);
+  Jc.set(n, Xe(n) + 1);
 }
 const Hr = /* @__PURE__ */ new Set(), Hn = /* @__PURE__ */ new Set();
 function Sg(n) {
@@ -6358,6 +6362,8 @@ class Fr {
   _markdownProvider;
   _streamingMarkdownProvider;
   _highlightProvider;
+  /** The provider failures already said, by provider and message — see `_reportProviderFailure`. */
+  _reportedFailures = /* @__PURE__ */ new Set();
   _codeLanguageRenderers = /* @__PURE__ */ new Map();
   // HTML sanitizer applied to markdown/highlight PROVIDER output (untrusted,
   // LLM-authored) before it is injected via innerHTML. Default = built-in
@@ -6490,7 +6496,7 @@ class Fr {
   _hostHandlers = { ...qn };
   // Bubble Actions — APARTE_DEFAULT_BUBBLE_ACTIONS is the single source of truth
   // (init here, restored by reset(), and the fallback in getBubbleActions()).
-  _bubbleActionsConfig = { ...pt };
+  _bubbleActionsConfig = { ...ft };
   _turnSummary = null;
   _streamingCaret = !1;
   _dateSeparators = !1;
@@ -6587,11 +6593,11 @@ class Fr {
   /** Returns the resolved bubble actions config (flag defaults applied; per-role sets passed through). */
   getBubbleActions() {
     return {
-      copy: this._bubbleActionsConfig.copy ?? pt.copy,
-      retry: this._bubbleActionsConfig.retry ?? pt.retry,
-      edit: this._bubbleActionsConfig.edit ?? pt.edit,
-      feedback: this._bubbleActionsConfig.feedback ?? pt.feedback,
-      info: this._bubbleActionsConfig.info ?? pt.info,
+      copy: this._bubbleActionsConfig.copy ?? ft.copy,
+      retry: this._bubbleActionsConfig.retry ?? ft.retry,
+      edit: this._bubbleActionsConfig.edit ?? ft.edit,
+      feedback: this._bubbleActionsConfig.feedback ?? ft.feedback,
+      info: this._bubbleActionsConfig.info ?? ft.info,
       feedbackReasons: this._bubbleActionsConfig.feedbackReasons,
       user: this._bubbleActionsConfig.user,
       assistant: this._bubbleActionsConfig.assistant
@@ -6601,7 +6607,7 @@ class Fr {
    * Set a custom Markdown renderer (e.g., marked, maritime-it)
    */
   setMarkdownProvider(e) {
-    this._markdownProvider = e, Pe(this), this._notify();
+    this._markdownProvider = e, this._reportedFailures.clear(), Pe(this), this._notify();
   }
   /**
    * Set an incremental (streaming) Markdown renderer provider. Optional —
@@ -6615,7 +6621,7 @@ class Fr {
    * at full fidelity.
    */
   setStreamingMarkdownProvider(e) {
-    this._streamingMarkdownProvider = e, Pe(this), this._notify();
+    this._streamingMarkdownProvider = e, this._reportedFailures.clear(), Pe(this), this._notify();
   }
   /**
    * Create an incremental Markdown renderer bound to `target`, or `null` when
@@ -6630,7 +6636,7 @@ class Fr {
    * Supports both synchronous and asynchronous renderers.
    */
   setHighlightProvider(e) {
-    this._highlightProvider = e, Pe(this), this._notify();
+    this._highlightProvider = e, this._reportedFailures.clear(), Pe(this), this._notify();
   }
   /**
    * Whether a syntax-highlight provider is registered. Lets consumers (e.g.
@@ -7442,16 +7448,31 @@ class Fr {
       try {
         return this.sanitizeHtml(this._markdownProvider(e));
       } catch (t) {
-        console.warn("[AparteConfig] Markdown provider failed, using fallback:", t);
+        this._reportProviderFailure("Markdown provider", t);
       }
     else if (this._streamingMarkdownProvider && typeof document < "u")
       try {
         const t = document.createElement("div"), s = this._streamingMarkdownProvider(t);
         return s.write(e), s.end(), this.sanitizeHtml(t.innerHTML);
       } catch (t) {
-        console.warn("[AparteConfig] Streaming Markdown provider failed on a complete string, using fallback:", t);
+        this._reportProviderFailure("Streaming Markdown provider (on a complete string)", t);
       }
     return this._defaultMarkdownRenderer(e);
+  }
+  /**
+   * Say that a provider failed and its fallback was drawn, once per distinct error.
+   *
+   * A provider that cannot work at all (a highlighter whose engine never loads) fails on
+   * every block the same way. Said per block, as a warning, its one cause scrolled out of
+   * sight under copies of itself and read as noise, while no code was coloured anywhere.
+   * An error, once: a different failure is still said. The set keeps the last 32, since a
+   * provider whose message quotes what it was given would otherwise grow it without end; an
+   * older one forgotten is said again, which costs one more line. Setting a provider forgets
+   * them all: its failures are its own.
+   */
+  _reportProviderFailure(e, t) {
+    const s = `${e}: ${t instanceof Error ? t.message : String(t)}`;
+    this._reportedFailures.has(s) || (this._reportedFailures.size >= 32 && this._reportedFailures.delete(this._reportedFailures.values().next().value), this._reportedFailures.add(s), console.error(`[AparteConfig] ${e} failed, using fallback (said once per error):`, t));
   }
   /**
    * Highlight code block
@@ -7468,7 +7489,7 @@ class Fr {
         const r = this._highlightProvider(e, t), i = r instanceof Promise ? await r : r;
         return this.sanitizeHtml(i);
       } catch (r) {
-        if (console.warn("[AparteConfig] Highlight provider failed, using fallback:", r), s.fallback === !1) throw r;
+        if (this._reportProviderFailure("Highlight provider", r), s.fallback === !1) throw r;
       }
     return this._defaultHighlightRenderer(e);
   }
@@ -8151,7 +8172,7 @@ class Fr {
    * `keyResolver` among them), and the {@link AparteConfig.subscribe | subscribe()} listeners.
    */
   reset() {
-    this._markdownProvider = void 0, this._streamingMarkdownProvider = void 0, this._highlightProvider = void 0, this._codeLanguageRenderers.clear(), this._systemPromptTemplate = void 0, this._systemPromptVarsProvider = void 0, this._statusRenderer = void 0, this._errorRenderer = void 0, this._attachmentRenderer = void 0, this._siblingNavRenderer = void 0, this._bubbleShellRenderer = void 0, this._iconProvider = void 0, this._segmentDefaults.clear(), this._avatarProvider = void 0, this._keyProvider = void 0, this._conversationManager = void 0, this._elicitationPresenters = [], this._elicitationQueue.clear(), this._elicitationObservers.clear(), this._locale = cn, this._actions = [], this._sanitizer = Ao, this._imagePolicy = [], this._imageDecider = Xs([]), this._imagePolicyNamed = !1, Zf(this), this._linkTarget = "new-tab", this._aiProviders.clear(), this._fetchedModels.clear(), this._tools.clear(), this._toolRenderers.clear(), this._toolRendererOverrides.clear(), this._activityRenderers.clear(), this._overrideGeneration++, $t(this), this._toolDisplays.clear(), this._toolLineProvider = null, this._extraToolLineProviders = [], this._stepLabels.clear(), this._streamBlocks.clear(), this._runEventObservers = [], this._modelConfig = {}, this._requireModelSelection = !1, this._queueWhileStreaming = !1, this._autoReply = !0, this._autoReplyByConversation.clear(), this._elicitationAllowOther = !0, this._elicitationLayout = "stepped", this._elicitationAnswerOnClick = !0, this._elicitationFieldRenderer = void 0, this._modelPreferenceProvider = void 0, this._approvalPolicy = null, this._compactor = null, this._bubbleActionsConfig = { ...pt }, this._turnSummary = null, this._streamingCaret = !1, this._dateSeparators = !1, this._hostHandlers = { ...qn }, this._notify();
+    this._markdownProvider = void 0, this._streamingMarkdownProvider = void 0, this._highlightProvider = void 0, this._reportedFailures.clear(), this._codeLanguageRenderers.clear(), this._systemPromptTemplate = void 0, this._systemPromptVarsProvider = void 0, this._statusRenderer = void 0, this._errorRenderer = void 0, this._attachmentRenderer = void 0, this._siblingNavRenderer = void 0, this._bubbleShellRenderer = void 0, this._iconProvider = void 0, this._segmentDefaults.clear(), this._avatarProvider = void 0, this._keyProvider = void 0, this._conversationManager = void 0, this._elicitationPresenters = [], this._elicitationQueue.clear(), this._elicitationObservers.clear(), this._locale = cn, this._actions = [], this._sanitizer = Ao, this._imagePolicy = [], this._imageDecider = Xs([]), this._imagePolicyNamed = !1, Zf(this), this._linkTarget = "new-tab", this._aiProviders.clear(), this._fetchedModels.clear(), this._tools.clear(), this._toolRenderers.clear(), this._toolRendererOverrides.clear(), this._activityRenderers.clear(), this._overrideGeneration++, $t(this), this._toolDisplays.clear(), this._toolLineProvider = null, this._extraToolLineProviders = [], this._stepLabels.clear(), this._streamBlocks.clear(), this._runEventObservers = [], this._modelConfig = {}, this._requireModelSelection = !1, this._queueWhileStreaming = !1, this._autoReply = !0, this._autoReplyByConversation.clear(), this._elicitationAllowOther = !0, this._elicitationLayout = "stepped", this._elicitationAnswerOnClick = !0, this._elicitationFieldRenderer = void 0, this._modelPreferenceProvider = void 0, this._approvalPolicy = null, this._compactor = null, this._bubbleActionsConfig = { ...ft }, this._turnSummary = null, this._streamingCaret = !1, this._dateSeparators = !1, this._hostHandlers = { ...qn }, this._notify();
   }
   // ─────────────────────────────────────────────────────────────────────────
   // Default Fallbacks (Zero-dependency)
@@ -8168,7 +8189,7 @@ function Tg() {
   return typeof window < "u" ? (window[er] || (window[er] = new Fr()), window[er]) : new Fr();
 }
 const Te = Tg(), ha = "aparte-config-change";
-function Ct(n, e) {
+function Et(n, e) {
   const t = (s) => {
     const r = s.detail;
     r?.config && r.config !== O(n) || e();
@@ -8689,7 +8710,7 @@ function Xg(n, e) {
     t[es] === e && delete t[es];
   };
 }
-function _t(n) {
+function bt(n) {
   for (let e = n; e; e = e.parentElement) {
     const t = e[es];
     if (t) return t();
@@ -9786,40 +9807,40 @@ function Am(n, e, t) {
   };
 }
 let km = 0;
-function Ke(n, e, t) {
+function Ve(n, e, t) {
   const s = document.createElement(n);
   return e && (s.className = e), t != null && (s.textContent = t), s;
 }
 let Sm = 0;
 function Cm(n, e, t, s, r = !0, i) {
-  const o = N(), a = Ke("div", "aparte-elic-panel aparte-approval-panel"), l = Ke("div", "aparte-elic-body");
+  const o = N(), a = Ve("div", "aparte-elic-panel aparte-approval-panel"), l = Ve("div", "aparte-elic-body");
   a.appendChild(l);
-  const c = () => typeof n == "function" ? n() : n, d = c() ? Object.assign(Ke("p", "aparte-elic-message", c()), { dir: "auto" }) : null;
+  const c = () => typeof n == "function" ? n() : n, d = c() ? Object.assign(Ve("p", "aparte-elic-message", c()), { dir: "auto" }) : null;
   d && l.appendChild(d);
   let u = null;
   if (s) {
-    u = Ke("div", "aparte-approval-args-label", o.t("approvalArgsLabel")), u.id = "aparte-approval-args-" + ++km;
-    const y = Ke("pre", "aparte-approval-args");
+    u = Ve("div", "aparte-approval-args-label", o.t("approvalArgsLabel")), u.id = "aparte-approval-args-" + ++km;
+    const y = Ve("pre", "aparte-approval-args");
     y.textContent = s, y.setAttribute("role", "group"), y.setAttribute("aria-labelledby", u.id), y.tabIndex = 0, l.append(u, y);
   }
   if (i !== void 0 && i !== "") {
-    const y = Ke("div", "aparte-approval-preview");
+    const y = Ve("div", "aparte-approval-preview");
     typeof i == "string" ? y.innerHTML = o.sanitizeHtml(i) : y.appendChild(i), l.appendChild(y);
   }
-  const h = Ke("div", "aparte-elic-dismiss");
+  const h = Ve("div", "aparte-elic-dismiss");
   a.appendChild(h);
   let p = null, f = !1;
   const m = (y) => {
     f || (f = !0, p?.(y));
-  }, g = Ke("div", "aparte-approval-options");
+  }, g = Ve("div", "aparte-approval-options");
   g.setAttribute("role", "group"), g.setAttribute("aria-label", o.t("approvalOptionsLabel")), d && (d.id ||= `aparte-approval-ask-${++Sm}`, g.setAttribute("aria-describedby", d.id));
   const _ = [], A = (y) => typeof y.label == "function" ? y.label() : y.label, C = (y) => typeof y.description == "function" ? y.description() : y.description, R = (y) => Mi(A(y), C(y));
   for (const y of e) {
-    const k = y.tone ?? "affirm", w = Ke("button", `aparte-btn aparte-btn--block aparte-btn--surface aparte-approval-option aparte-approval-option--${k}`);
+    const k = y.tone ?? "affirm", w = Ve("button", `aparte-btn aparte-btn--block aparte-btn--surface aparte-approval-option aparte-approval-option--${k}`);
     w.type = "button", w.appendChild(R(y)), w.addEventListener("click", () => m({ option: y.value })), g.appendChild(w), _.push({ button: w, option: y });
   }
   l.appendChild(g);
-  const v = r ? Ke("textarea", "aparte-approval-instruction") : null;
+  const v = r ? Ve("textarea", "aparte-approval-instruction") : null;
   v && (v.rows = 1, v.placeholder = o.t("approvalInstructionPlaceholder"), v.setAttribute("aria-label", o.t("approvalInstructionPlaceholder")), v.addEventListener("input", t), l.appendChild(v));
   const S = () => v?.value.trim() ?? "";
   return {
@@ -9873,7 +9894,7 @@ function sr(n, e) {
     );
   });
 }
-const Ca = (n) => JSON.stringify([n.id, n.name, n.input]), Ea = /* @__PURE__ */ new Set(), Ta = /* @__PURE__ */ new Set(), ft = /* @__PURE__ */ new Map(), xa = "aparte-chat, aparte-chat-viewport, [data-aparte-chat]";
+const Ca = (n) => JSON.stringify([n.id, n.name, n.input]), Ea = /* @__PURE__ */ new Set(), Ta = /* @__PURE__ */ new Set(), gt = /* @__PURE__ */ new Map(), xa = "aparte-chat, aparte-chat-viewport, [data-aparte-chat]";
 function Lm(n) {
   return {
     id: n,
@@ -9945,9 +9966,9 @@ class Om {
     const t = e.detail, s = this.options.scopeToTargetId;
     if (s) return t?.targetId === s;
     if (this._config === Te) {
-      if (ft.size === 0) return !0;
+      if (gt.size === 0) return !0;
       const o = this._resolveTarget(t?.targetId, e), a = o ? O(o) : Te;
-      return a === Te || !ft.has(a);
+      return a === Te || !gt.has(a);
     }
     const r = this._resolveTarget(t?.targetId, e);
     if (!r) return !0;
@@ -10016,7 +10037,7 @@ class Om {
    * called. Starting a stopped client puts its `keyResolver` back on the config.
    */
   start() {
-    this._registerKeyResolver(), this._config !== Te && !this._claims && (this._claims = !0, ft.set(this._config, (ft.get(this._config) ?? 0) + 1)), this._boundHandler || this._setupListeners(), this._boundHandler && window.addEventListener("aparte-send", this._boundHandler), this._boundAbortHandler || (this._boundAbortHandler = (e) => {
+    this._registerKeyResolver(), this._config !== Te && !this._claims && (this._claims = !0, gt.set(this._config, (gt.get(this._config) ?? 0) + 1)), this._boundHandler || this._setupListeners(), this._boundHandler && window.addEventListener("aparte-send", this._boundHandler), this._boundAbortHandler || (this._boundAbortHandler = (e) => {
       this._isForThisInstance(e) && this.abort();
     }), window.addEventListener("aparte-abort", this._boundAbortHandler), this._boundRetryHandler || (this._boundRetryHandler = (e) => {
       const t = e;
@@ -10037,8 +10058,8 @@ class Om {
   stop() {
     if (this.abort(), this._claims) {
       this._claims = !1;
-      const e = (ft.get(this._config) ?? 1) - 1;
-      e > 0 ? ft.set(this._config, e) : ft.delete(this._config);
+      const e = (gt.get(this._config) ?? 1) - 1;
+      e > 0 ? gt.set(this._config, e) : gt.delete(this._config);
     }
     this._releaseKeyResolver?.(), this._releaseKeyResolver = null, !(!this._listening || !this._boundHandler) && (this._listening = !1, window.removeEventListener("aparte-send", this._boundHandler), this._boundHandler = null, this._boundAbortHandler && (window.removeEventListener("aparte-abort", this._boundAbortHandler), this._boundAbortHandler = null), this._boundLoadedHandler && (window.removeEventListener("aparte-conversation-loaded", this._boundLoadedHandler), this._boundLoadedHandler = null), this._boundRetryHandler && (window.removeEventListener("aparte-retry", this._boundRetryHandler), this._boundRetryHandler = null), this._boundEditHandler && (window.removeEventListener("aparte-edit", this._boundEditHandler), this._boundEditHandler = null));
   }
@@ -10352,7 +10373,7 @@ class Om {
       console.warn("[AparteClient] aparte-retry — no target found");
       return;
     }
-    const i = _t(r) ?? void 0;
+    const i = bt(r) ?? void 0;
     if (!this._autoReplies(r, i)) return;
     const o = r.getMessages?.() ?? [], a = o.findIndex((v) => v.id === t), l = a >= 0 ? o[a] : void 0;
     if (l && l.role === "assistant" && !ct(l) || Ra(o, t)) return;
@@ -10419,7 +10440,7 @@ class Om {
       console.warn("[AparteClient] aparte-edit — no target found");
       return;
     }
-    const o = _t(i) ?? void 0;
+    const o = bt(i) ?? void 0;
     if (!this._autoReplies(i, o) || Ra(i.getMessages?.() ?? [], t)) return;
     const a = i.getMessages?.().find((R) => R.id === t);
     i.updateMessage?.(t, {
@@ -10673,7 +10694,7 @@ class Om {
       console.warn("[AparteClient] ⚠️ No target element found with appendMessage support. Provide a targetResolver in AparteClientOptions or ensure the composer has a `target` attribute.");
       return;
     }
-    const l = _t(o) ?? void 0, c = this._autoReplies(o, l);
+    const l = bt(o) ?? void 0, c = this._autoReplies(o, l);
     if (i && c) {
       console.warn(
         "[AparteClient] Send refused: requireModelSelection is on and no model is selected yet. The composer blocks this, but this send did not come from it — disable your own send affordances while `hasSelectedModel()` is false."
@@ -11157,14 +11178,14 @@ ${c}
    */
   async resumeDeferred(e) {
     const t = typeof e == "string" ? this._byId(e) : e ?? this.options.targetResolver?.() ?? null, s = t ? this._asRenderTarget(t) : this._scanForTarget();
-    if (!s || !this._autoReplies(s, _t(s) ?? void 0)) return !1;
+    if (!s || !this._autoReplies(s, bt(s) ?? void 0)) return !1;
     const r = s.getMessages?.() ?? [], i = [...r].reverse().find(ct), o = (i?.segments ?? []).filter(nr), a = i?.deferredCalls ?? [], l = o.find((f) => f.deferred?.ticket)?.deferred?.ticket ?? a.find((f) => f.ticket)?.ticket;
     if (!i || o.length + a.length === 0 || !l || this._resuming.has(i.id) || this._turnsInFlight.has(i.id)) return !1;
     const c = this._config.getModelConfig(), d = i.model && this._config.getAIProvider(i.model.providerId) ? i.model : void 0, u = d?.providerId ?? c.defaultProvider, h = this._providerFor(u);
     if (!h)
       return console.warn("[AparteClient] Cannot resume the paused turn: no provider is selected."), !1;
     this._beginUserTurn();
-    const p = _t(s) ?? void 0;
+    const p = bt(s) ?? void 0;
     this._resuming.add(i.id);
     try {
       const f = h.id ? await this._resolveAuth(h.id) : void 0, m = [
@@ -11465,7 +11486,7 @@ function Pm(n, e, t) {
   return o.slice(o.indexOf(":") + 1).replace("{n}", String(e));
 }
 const $m = ".aparte-message-content, .aparte-segments, .aparte-content, .aparte-checkpoint__summary";
-function Xe(n) {
+function Ye(n) {
   return !!n?.closest?.($m);
 }
 const Ia = Symbol.for("aparte.dialogTriggers");
@@ -11487,13 +11508,13 @@ function qm(n) {
   const e = Oe(n);
   if (!e) return;
   const t = La(n, "[data-aparte-dialog-open]");
-  if (t && !Xe(t)) {
+  if (t && !Ye(t)) {
     const r = t.getAttribute("data-aparte-dialog-open"), i = t.getRootNode(), o = r ? typeof i.getElementById == "function" ? i.getElementById(r) : document.getElementById(r) : null;
     o instanceof HTMLDialogElement && !o.open && (n.preventDefault(), o.showModal());
     return;
   }
   const s = La(n, "[data-aparte-dialog-close]");
-  if (s && !Xe(s)) {
+  if (s && !Ye(s)) {
     const r = s.closest("dialog");
     r instanceof HTMLDialogElement && r.open && (n.preventDefault(), r.close(s.getAttribute("data-aparte-dialog-close") ?? ""));
     return;
@@ -12100,7 +12121,7 @@ class gd extends HTMLElement {
   }
   _unsubscribe = null;
   connectedCallback() {
-    this._render(), this._unsubscribe = Ct(this, () => this._render());
+    this._render(), this._unsubscribe = Et(this, () => this._render());
   }
   disconnectedCallback() {
     this._unsubscribe?.(), this._unsubscribe = null;
@@ -12203,7 +12224,7 @@ class qa extends HTMLElement {
   };
   _unsubscribeConfig = null;
   connectedCallback() {
-    this.style.display = "none", this._unsubscribeConfig = Ct(this, () => this._relabelPending()), O(this).setElicitationPresenter(this._present, this), window.addEventListener("aparte-message-aborted", this._onTurnEnd), window.addEventListener("aparte-message-error", this._onTurnEnd);
+    this.style.display = "none", this._unsubscribeConfig = Et(this, () => this._relabelPending()), O(this).setElicitationPresenter(this._present, this), window.addEventListener("aparte-message-aborted", this._onTurnEnd), window.addEventListener("aparte-message-error", this._onTurnEnd);
   }
   /**
    * The boundary above us appeared, changed, or went away — move the
@@ -12898,7 +12919,7 @@ class bd extends HTMLElement {
    * after the first answer must not remount every card on the page and lose its state.
    */
   _redrawIfStale() {
-    if (!(this._streaming || this._editing || Qe(this._cfg) === this._drawnWithVersion)) {
+    if (!(this._streaming || this._editing || Xe(this._cfg) === this._drawnWithVersion)) {
       if (this._segments.length === 0) {
         this._updateContent();
         return;
@@ -12907,7 +12928,7 @@ class bd extends HTMLElement {
         this._renderSegments();
         return;
       }
-      this._drawnWithVersion = Qe(this._cfg);
+      this._drawnWithVersion = Xe(this._cfg);
       for (const e of this._segments) {
         const t = this._drawn.get(e.id);
         this._keepsItsDrawing(e, t) || this._redrawSegment(e);
@@ -13113,7 +13134,7 @@ class bd extends HTMLElement {
     if (!this._segmentsEl || e.length !== this._segments.length || e.some((s, r) => s.id !== this._segments[r].id || !this._drawn.has(s.id))) return !1;
     const t = new Set(e.filter((s) => this._keepsItsDrawing(s, this._drawn.get(s.id))).map((s) => s.id));
     if (t.size === 0) return !1;
-    this._segments = e, this._drawnWithVersion = Qe(this._cfg);
+    this._segments = e, this._drawnWithVersion = Xe(this._cfg);
     for (const s of e)
       t.has(s.id) ? this._applySegmentUpdate(s.id, s, s) : this._redrawSegment(s);
     return this._syncTurns(), this._reflectError(), this._syncCopyAction(), !0;
@@ -13436,7 +13457,7 @@ class bd extends HTMLElement {
       console.warn("[AparteChatBubble] _appendSegmentEl ABORT: _segmentsEl is null");
       return;
     }
-    this._segments.length === 1 && (this._drawnWithVersion = Qe(this._cfg));
+    this._segments.length === 1 && (this._drawnWithVersion = Xe(this._cfg));
     const t = at(e.type, this._cfg);
     if (t) {
       const s = this._drawnAs(e, !0), r = nn(Ee(this._cfg, () => t.render(e)), e);
@@ -13513,7 +13534,7 @@ class bd extends HTMLElement {
   }
   /** The fold's one line: what it is doing while it works, what it did once it has. */
   _labelTurn(e, t, s, r) {
-    const i = this._cfg, o = t.filter((p) => this._turnRole(p) === "fold"), a = o.filter((p) => p.type === "tool_call"), l = this._streaming && s || a.some((p) => !At(p)), c = e.querySelector(":scope > summary > .aparte-turn__label"), d = e.querySelector(":scope > summary > .aparte-turn__current");
+    const i = this._cfg, o = t.filter((p) => this._turnRole(p) === "fold"), a = o.filter((p) => p.type === "tool_call"), l = this._streaming && s || a.some((p) => !kt(p)), c = e.querySelector(":scope > summary > .aparte-turn__label"), d = e.querySelector(":scope > summary > .aparte-turn__current");
     c.classList.toggle("aparte-shimmer", l);
     let u;
     try {
@@ -13654,7 +13675,7 @@ class bd extends HTMLElement {
    * (same null-guarded degradation as the other region hooks).
    */
   _updateWaiting() {
-    const t = !(this._segmentsEl ? Array.from(this._segmentsEl.children).some((m) => !m.hidden) : this._segments.length > 0) && !this._content.trim(), s = this._segments.at(-1), r = this._segmentsEl?.lastElementChild, i = s?.type === "tool_call" && s.status === "awaiting-approval", o = s?.type === "tool_call" && (At(s) || r?.hidden === !0) && r?.classList.contains("aparte-turn") !== !0, a = this._streaming && this._role !== "user" && !i && (t || o), l = this.querySelector(".aparte-message-content");
+    const t = !(this._segmentsEl ? Array.from(this._segmentsEl.children).some((m) => !m.hidden) : this._segments.length > 0) && !this._content.trim(), s = this._segments.at(-1), r = this._segmentsEl?.lastElementChild, i = s?.type === "tool_call" && s.status === "awaiting-approval", o = s?.type === "tool_call" && (kt(s) || r?.hidden === !0) && r?.classList.contains("aparte-turn") !== !0, a = this._streaming && this._role !== "user" && !i && (t || o), l = this.querySelector(".aparte-message-content");
     l && (l.hidden = t && !a);
     const c = this.querySelector(".aparte-message");
     c && c.toggleAttribute("data-empty", t && !this._streaming && this._attachments.length === 0);
@@ -13740,7 +13761,7 @@ class bd extends HTMLElement {
         this._contentEl.style.display = "none", this._updateWaiting();
         return;
       }
-      this._drawnWithVersion = Qe(this._cfg), this._contentEl.style.display = "", Ee(
+      this._drawnWithVersion = Xe(this._cfg), this._contentEl.style.display = "", Ee(
         this._cfg,
         () => yn(this, this._contentEl, this._content, this._streaming)
       ), this._drawTokens(), this._updateWaiting(), this._streaming || this._highlightContentCode();
@@ -13770,7 +13791,7 @@ class bd extends HTMLElement {
   }
   _renderSegments() {
     if (this._segmentsEl) {
-      this._drawnWithVersion = Qe(this._cfg), this._releaseAll(), this._segmentsEl.innerHTML = "";
+      this._drawnWithVersion = Xe(this._cfg), this._releaseAll(), this._segmentsEl.innerHTML = "";
       for (const e of this._segments) {
         const t = at(e.type, this._cfg);
         if (t) {
@@ -13936,7 +13957,7 @@ class bd extends HTMLElement {
   }
   _applyTranscriptBusy() {
     if (!this._actionBarEl) return;
-    const e = !this._cfg.getAutoReply(_t(this) ?? void 0);
+    const e = !this._cfg.getAutoReply(bt(this) ?? void 0);
     for (const t of this._actionBarEl.querySelectorAll('[data-action="retry"], [data-action="edit"]'))
       t.disabled = this._transcriptBusy || e;
   }
@@ -16253,7 +16274,7 @@ class Is extends HTMLElement {
   }
   /** Whether the AI answers in the conversation open in this composer's chat (see `setAutoReply`). */
   _aiAnswers() {
-    return this._cfg.getAutoReply(_t(this) ?? void 0);
+    return this._cfg.getAutoReply(bt(this) ?? void 0);
   }
   /**
    * Put queued messages back into the field, before what is being written there: after a
@@ -16502,7 +16523,7 @@ class Cd extends HTMLElement {
         }));
       }), this._resizeObserver.observe(this._editor);
     }
-    this._unsubscribes.push(Ct(this, () => this._updatePlaceholder()));
+    this._unsubscribes.push(Et(this, () => this._updatePlaceholder()));
   }
   disconnectedCallback() {
     this._editor?.removeEventListener("input", this._onInput), this._editor?.removeEventListener("keydown", this._onKeydown), this._editor?.removeEventListener("focus", this._onFocus), this._editor?.removeEventListener("blur", this._onBlur), this._editor?.removeEventListener("paste", this._onPaste), this._resizeObserver?.disconnect(), this._resizeObserver = null, this._unsubscribes.forEach((e) => e()), this._unsubscribes = [];
@@ -16789,7 +16810,7 @@ class Ed extends HTMLElement {
       })
     ), this._unsubscribes.push(
       e._on("stop-label-change", () => this._refreshChrome())
-    ), this._unsubscribes.push(Ct(this, () => this._refreshChrome())));
+    ), this._unsubscribes.push(Et(this, () => this._refreshChrome())));
   }
   /**
    * Write the chrome for the mode the button is IN, deciding before writing.
@@ -16887,7 +16908,7 @@ class Td extends HTMLElement {
   // Bound handler
   _onClick = this._handleClick.bind(this);
   connectedCallback() {
-    this._render(), this._button = this.querySelector(".aparte-cc-button"), this._button?.addEventListener("click", this._onClick), this._connectToRoot(), this._unsubscribes.push(Ct(this, () => this._refreshChrome()));
+    this._render(), this._button = this.querySelector(".aparte-cc-button"), this._button?.addEventListener("click", this._onClick), this._connectToRoot(), this._unsubscribes.push(Et(this, () => this._refreshChrome()));
   }
   disconnectedCallback() {
     this._button?.removeEventListener("click", this._onClick), this._unsubscribes.forEach((e) => e()), this._unsubscribes = [];
@@ -17038,7 +17059,7 @@ class Rd extends HTMLElement {
     return ["accept", "multiple", "disabled"];
   }
   connectedCallback() {
-    this._render(), this._button = this.querySelector(".aparte-caa-button"), this._button?.addEventListener("click", this._onClick), this._connectToRoot(), this._setupDragDrop(), this._unsubscribes.push(Ct(this, () => this._refreshChrome()));
+    this._render(), this._button = this.querySelector(".aparte-caa-button"), this._button?.addEventListener("click", this._onClick), this._connectToRoot(), this._setupDragDrop(), this._unsubscribes.push(Et(this, () => this._refreshChrome()));
   }
   disconnectedCallback() {
     this._button?.removeEventListener("click", this._onClick), this._dragCleanup?.(), this._unsubscribes.forEach((e) => e()), this._unsubscribes = [];
@@ -17130,7 +17151,7 @@ class Id extends HTMLElement {
     return ["icon", "label", "disabled"];
   }
   connectedCallback() {
-    this._render(), this._button = this.querySelector(".aparte-cact-button"), this._button?.addEventListener("click", this._onClick), this._connectToRoot(), this._unsubscribes.push(Ct(this, () => {
+    this._render(), this._button = this.querySelector(".aparte-cact-button"), this._button?.addEventListener("click", this._onClick), this._connectToRoot(), this._unsubscribes.push(Et(this, () => {
       this._button && (this._button.innerHTML = this._resolveIcon(this.getAttribute("icon") ?? ""));
     }));
   }
@@ -19369,7 +19390,7 @@ class Bd extends HTMLElement {
   _syncToggles() {
     const e = "[data-aparte-sidebar-toggle]", t = qt(this), s = t === document ? Array.from(document.querySelectorAll(e)) : [...t.querySelectorAll(e), ...document.querySelectorAll(e)];
     for (const r of s)
-      Xe(r) || !this._drives(r) || (r.setAttribute("aria-expanded", String(!this.collapsed)), r.setAttribute("aria-controls", this.id));
+      Ye(r) || !this._drives(r) || (r.setAttribute("aria-expanded", String(!this.collapsed)), r.setAttribute("aria-controls", this.id));
   }
   /** Whether a toggle control targets this sidebar: named by id, else the nearest one. */
   _drives(e) {
@@ -19448,7 +19469,7 @@ class Bd extends HTMLElement {
   /** A `[data-aparte-sidebar-toggle]` anywhere toggles this sidebar — no script in the host. */
   _onDocumentClick = (e) => {
     const t = Oe(e)?.closest?.("[data-aparte-sidebar-toggle]");
-    !t || Xe(t) || this._drives(t) && this.toggle(t);
+    !t || Ye(t) || this._drives(t) && this.toggle(t);
   };
   // ─── Search ───────────────────────────────────────────────────────────
   _onInput = (e) => {
@@ -20105,7 +20126,7 @@ class Ls extends HTMLElement {
    */
   _onDocumentClick = (e) => {
     const t = Oe(e)?.closest?.("[data-aparte-split-pane]");
-    if (!t || Xe(t)) return;
+    if (!t || Ye(t)) return;
     const s = (t.getAttribute("data-aparte-split-pane") ?? "").trim(), r = s === "start" || s === "end" ? s : null, i = r ? "" : s;
     if (i) {
       if (i !== this.id) return;
@@ -20125,7 +20146,7 @@ class Ls extends HTMLElement {
     for (const t of e)
       for (const s of t.querySelectorAll("[data-aparte-split-pane]")) {
         const r = (s.getAttribute("data-aparte-split-pane") ?? "").trim();
-        r !== "start" && r !== "end" || s.localName !== "button" && s.getAttribute("role") !== "button" || Xe(s) || (s.closest("aparte-split") ?? qt(s).querySelector("aparte-split") ?? document.querySelector("aparte-split")) !== this || (this.stacked ? s.setAttribute("aria-pressed", String(r === this.pane)) : s.removeAttribute("aria-pressed"));
+        r !== "start" && r !== "end" || s.localName !== "button" && s.getAttribute("role") !== "button" || Ye(s) || (s.closest("aparte-split") ?? qt(s).querySelector("aparte-split") ?? document.querySelector("aparte-split")) !== this || (this.stacked ? s.setAttribute("aria-pressed", String(r === this.pane)) : s.removeAttribute("aria-pressed"));
       }
   }
   // ─── Locale ───────────────────────────────────────────────────────────
@@ -20152,7 +20173,7 @@ const O_ = "(max-width: 30rem), (max-height: 30rem)", N_ = [
   "textarea:not([disabled])",
   '[tabindex]:not([tabindex="-1"])'
 ].join(",");
-class Ve extends HTMLElement {
+class Qe extends HTMLElement {
   static get observedAttributes() {
     return ["open", "label", "breakpoint", "header", "heading", "subheading", "maximizable", "maximized"];
   }
@@ -20249,7 +20270,7 @@ class Ve extends HTMLElement {
     for (const e of this.querySelectorAll(":scope > .aparte-launcher__button, :scope > .aparte-launcher__header"))
       e !== this._button && e !== this._header && e.remove();
     this._button.parentNode !== this && this.appendChild(this._button), typeof MutationObserver == "function" && (this._childWatch ??= new MutationObserver((e) => {
-      e.some((t) => t.target === this || Ve._touchesParts(t)) && this._onChildren();
+      e.some((t) => t.target === this || Qe._touchesParts(t)) && this._onChildren();
     }), this._childWatch.observe(this, { childList: !0, subtree: !0 }), this._hostWatch ??= new MutationObserver(() => this._render()), this._hostWatch.observe(this, { attributes: !0, attributeFilter: [as], subtree: !0 })), this.addEventListener("click", this._onClick), this.addEventListener("keydown", this._onKeydown), window.addEventListener("aparte-config-change", this._onConfigChange), this._watchBreakpoint(), this._lastOpen = this.open, this._render(), this._ready = !0;
   }
   disconnectedCallback() {
@@ -20339,7 +20360,7 @@ class Ve extends HTMLElement {
    * in another language. Resolved live, never kept: the boundary may arrive after connect.
    */
   _config() {
-    const e = Array.from(this.querySelectorAll(`[${as}]`)).find((t) => !Xe(t));
+    const e = Array.from(this.querySelectorAll(`[${as}]`)).find((t) => !Ye(t));
     return O(e ?? this);
   }
   /**
@@ -20365,7 +20386,7 @@ class Ve extends HTMLElement {
     this._keepButton();
     const s = e.getLocale(), r = this.open, i = r ? "" : (this.getAttribute("label") ?? "").trim(), o = i ? "aparte-btn--pill" : "aparte-btn--circle";
     t.className = ["aparte-btn", "aparte-btn--primary", "aparte-btn--solid", "aparte-btn--lg", o, "aparte-launcher__button"].join(" "), t.setAttribute("aria-expanded", String(r)), i ? t.removeAttribute("aria-label") : t.setAttribute("aria-label", r ? s.launcherClose ?? "Close the chat" : s.launcherOpen ?? "Open the chat");
-    const a = [Ve._glyph(r ? e.getIcon("launcherClose") ?? e.getIcon("close") : e.getIcon("launcherOpen") ?? e.getIcon("messageSquare"))];
+    const a = [Qe._glyph(r ? e.getIcon("launcherClose") ?? e.getIcon("close") : e.getIcon("launcherOpen") ?? e.getIcon("messageSquare"))];
     if (i) {
       const l = document.createElement("span");
       l.className = "aparte-launcher__label", l.textContent = i, a.push(l);
@@ -20403,7 +20424,7 @@ class Ve extends HTMLElement {
   }
   /** A control's name, spoken and shown on hover: an icon alone says nothing to a pointer. */
   static _name(e, t, s) {
-    e.setAttribute("aria-label", t), e.setAttribute("title", t), e.replaceChildren(Ve._glyph(s));
+    e.setAttribute("aria-label", t), e.setAttribute("title", t), e.replaceChildren(Qe._glyph(s));
   }
   _buildHeader() {
     const e = document.createElement("div");
@@ -20411,7 +20432,7 @@ class Ve extends HTMLElement {
     const t = document.createElement("div");
     t.className = "aparte-launcher__heading", this._title = document.createElement("span"), this._title.className = "aparte-app-header__title aparte-launcher__title", this._title.setAttribute("role", "heading"), this._title.setAttribute("aria-level", "2"), this._subtitle = document.createElement("span"), this._subtitle.className = "aparte-launcher__subheading", t.append(this._title, this._subtitle);
     const s = document.createElement("div");
-    return s.className = "aparte-app-header__actions", this._maximize = Ve._headerButton("maximize"), this._maximize.setAttribute("data-aparte-launcher-maximize", ""), this._closeControl = Ve._headerButton("close"), this._closeControl.setAttribute("data-aparte-launcher-close", ""), s.append(this._maximize, this._closeControl), e.append(this._avatar, t, s), e;
+    return s.className = "aparte-app-header__actions", this._maximize = Qe._headerButton("maximize"), this._maximize.setAttribute("data-aparte-launcher-maximize", ""), this._closeControl = Qe._headerButton("close"), this._closeControl.setAttribute("data-aparte-launcher-close", ""), s.append(this._maximize, this._closeControl), e.append(this._avatar, t, s), e;
   }
   /**
    * The header, when the element draws one: the title, the line under it, the maximize
@@ -20429,11 +20450,11 @@ class Ve extends HTMLElement {
     const o = (this.getAttribute("subheading") ?? "").trim();
     this._subtitle.textContent = o, this._subtitle.hidden = !o;
     const a = this._maximize;
-    a.hidden = !this.hasAttribute("maximizable"), Ve._name(
+    a.hidden = !this.hasAttribute("maximizable"), Qe._name(
       a,
       this.maximized ? s.launcherRestore ?? "Shrink the chat" : s.launcherMaximize ?? "Expand the chat",
       e.getIcon(this.maximized ? "minimize" : "maximize")
-    ), Ve._name(this._closeControl, s.launcherClose ?? "Close the chat", e.getIcon("close")), this.firstElementChild !== t && this.prepend(t), this._markAvatarImage();
+    ), Qe._name(this._closeControl, s.launcherClose ?? "Close the chat", e.getIcon("close")), this.firstElementChild !== t && this.prepend(t), this._markAvatarImage();
   }
   /**
    * The assistant's avatar, by the provider that draws it in the messages — the one place an
@@ -20479,7 +20500,7 @@ class Ve extends HTMLElement {
   _syncMaximizeControls() {
     const e = String(this.maximized);
     for (const t of this.querySelectorAll("[data-aparte-launcher-maximize]"))
-      t === this._maximize || Xe(t) || t.setAttribute("aria-pressed", e);
+      t === this._maximize || Ye(t) || t.setAttribute("aria-pressed", e);
   }
   // ─── Sheet ────────────────────────────────────────────────────────────
   _onMediaChange = (e) => this._applySheet(e.matches);
@@ -20526,7 +20547,7 @@ class Ve extends HTMLElement {
    * out left on screen.
    */
   _focusTarget() {
-    return Array.from(this.querySelectorAll('[role="textbox"]:not([aria-disabled="true"])')).find((t) => !Xe(t) && !t.closest("[hidden]") && t.checkVisibility?.() !== !1) ?? this._focusables().find((t) => t !== this._button && !this._header?.contains(t)) ?? (this.covers && this._closeControl?.isConnected ? this._closeControl : void 0);
+    return Array.from(this.querySelectorAll('[role="textbox"]:not([aria-disabled="true"])')).find((t) => !Ye(t) && !t.closest("[hidden]") && t.checkVisibility?.() !== !1) ?? this._focusables().find((t) => t !== this._button && !this._header?.contains(t)) ?? (this.covers && this._closeControl?.isConnected ? this._closeControl : void 0);
   }
   /**
    * A `[data-aparte-launcher-close]` inside closes the chat, and a
@@ -20535,7 +20556,7 @@ class Ve extends HTMLElement {
   _onClick = (e) => {
     const t = Oe(e), s = (r) => {
       const i = t?.closest?.(r);
-      return !!i && this.contains(i) && !Xe(i);
+      return !!i && this.contains(i) && !Ye(i);
     };
     s("[data-aparte-launcher-close]") ? this.close() : s("[data-aparte-launcher-maximize]") && (this.maximized = !this.maximized);
   };
@@ -20579,8 +20600,8 @@ class Ve extends HTMLElement {
     e.shiftKey && i === s ? (e.preventDefault(), r.focus()) : !e.shiftKey && i === r && (e.preventDefault(), s.focus());
   };
 }
-he(Ve);
-customElements.get("aparte-launcher") || customElements.define("aparte-launcher", Ve);
+he(Qe);
+customElements.get("aparte-launcher") || customElements.define("aparte-launcher", Qe);
 const al = Symbol.for("aparte.imageHolds"), qd = ".aparte-image-held[data-aparte-image]";
 function Hd(n) {
   const e = n.getAttribute("data-aparte-image") ?? "";
@@ -21322,9 +21343,9 @@ function fb(n) {
     c.closeSteps = fe;
     const we = /* @__PURE__ */ new Map(), Ns = (b, I) => {
       we.set(b, I), q({ type: "activity", id: b, activityType: I.activityType, content: I.content, ...ye(I.owner) });
-    }, xt = p?.plan;
-    let Be = xt && Array.isArray(xt.steps) ? { steps: xt.steps, status: new Map(Object.entries(xt.status ?? {})) } : void 0;
-    const Qi = typeof xt?.id == "string" ? xt.id : `router-plan:${_}`, Xi = (b, I) => {
+    }, Rt = p?.plan;
+    let Be = Rt && Array.isArray(Rt.steps) ? { steps: Rt.steps, status: new Map(Object.entries(Rt.status ?? {})) } : void 0;
+    const Qi = typeof Rt?.id == "string" ? Rt.id : `router-plan:${_}`, Xi = (b, I) => {
       const K = b === void 0 ? -1 : Be?.steps.findIndex((D) => D.includes(b)) ?? -1;
       if (!Be || K < 0) return;
       if (I === "in-progress")
@@ -21458,37 +21479,34 @@ function fb(n) {
           if (Yt(x), Z.has(x) || ae.has(x)) break;
           ne.add(x);
           const D = G(x) ?? I ?? _e, re = hl(b.content);
-          if (D !== _e && Q.result(D, typeof b.messageId == "string" ? b.messageId : void 0, x, re), b.metadata?.tanstack?.state === "output-error")
-            q({ type: "tool-failed", toolCallId: x, error: re, ...ye(D) });
-          else {
-            const It = Array.isArray(b.content) ? { structuredResult: b.content } : {};
-            q({ type: "tool-resolved", toolCallId: x, result: re, ...It, ...ye(D) });
-          }
+          D !== _e && Q.result(D, typeof b.messageId == "string" ? b.messageId : void 0, x, re);
+          const Ke = b.metadata, ht = Array.isArray(b.content) ? { structuredResult: b.content } : {};
+          Ke?.tanstack?.state === "output-error" ? q({ type: "tool-failed", toolCallId: x, error: re, ...ht, ...ye(D) }) : q({ type: "tool-resolved", toolCallId: x, result: re, ...ht, ...ye(D) });
           break;
         }
         case "SUBAGENT_STARTED": {
           const x = String(b.subagentRunId), D = typeof b.parentToolCallId == "string" ? b.parentToolCallId : void 0, re = typeof b.parentSubagentRunId == "string" ? b.parentSubagentRunId : void 0;
           D && Yt(D);
-          const Je = String(b.name);
-          ve.set(x, { open: !0, name: Je, ...re ? { parent: re } : {} });
-          const It = b.metadata;
+          const Ke = String(b.name);
+          ve.set(x, { open: !0, name: Ke, ...re ? { parent: re } : {} });
+          const ht = b.metadata;
           if (Q.start(x, {
-            name: Je,
+            name: Ke,
             ...typeof b.description == "string" ? { description: b.description } : {},
             ...D ? { parentToolCallId: D } : {},
             ...re ? { parentSubagentRunId: re } : {},
-            ...It && typeof It == "object" && !Array.isArray(It) ? { metadata: It } : {}
+            ...ht && typeof ht == "object" && !Array.isArray(ht) ? { metadata: ht } : {}
           }), !re) {
             if (!Be) {
               const to = ub(b);
               to && (Be = { steps: to, status: /* @__PURE__ */ new Map() });
             }
-            Xi(Je, "in-progress");
+            Xi(Ke, "in-progress");
           }
           q({
             type: "agent-start",
             agentId: x,
-            name: Je,
+            name: Ke,
             ...typeof b.description == "string" ? { description: b.description } : {},
             ...D ? { toolCallId: D } : {},
             ...re ? { parentAgentId: re } : {}
@@ -21499,12 +21517,12 @@ function fb(n) {
         case "SUBAGENT_ERROR": {
           const x = String(b.subagentRunId);
           Y(x);
-          for (const [re, Je] of H) Je.owner === x && Yt(re);
+          for (const [re, Ke] of H) Ke.owner === x && Yt(re);
           const D = b.outcome;
           if (b.type === "SUBAGENT_ERROR")
             Q.end(x, "error"), Xt(x, "failed", { error: typeof b.message == "string" && b.message ? b.message : "The sub-agent failed." });
           else if (D?.type === "suspended") {
-            const re = Array.isArray(D.interruptIds) ? D.interruptIds.filter((Je) => typeof Je == "string") : [];
+            const re = Array.isArray(D.interruptIds) ? D.interruptIds.filter((Ke) => typeof Ke == "string") : [];
             Q.end(x, "suspended", re), Xt(x, "waiting");
           } else
             Q.end(x, "finished"), Xt(x, "done", b.result !== void 0 ? { result: hl(b.result) } : {});
@@ -21590,7 +21608,7 @@ function fb(n) {
       throw new pe("The agent stream was cut: it ended in the middle of a step, after a RUN_FINISHED.", J.PROVIDER_ERROR);
     Ji.end();
     for (const b of V.keys()) Y(b);
-    const Rt = [], eo = [], On = [];
+    const It = [], eo = [], On = [];
     if (M.outcome?.type === "interrupt")
       for (const b of M.outcome.interrupts ?? []) {
         const I = hb(b);
@@ -21599,19 +21617,19 @@ function fb(n) {
           continue;
         }
         const K = fu(b), x = b.subagentRunId ?? G(b.toolCallId) ?? _e;
-        I === "approval" && q({ type: "tool-awaiting-approval", toolCallId: b.toolCallId, name: K.name, input: K.input, ...ye(x) }), eo.push({ id: b.id, toolCallId: b.toolCallId, kind: I }), Rt.push({ toolCallId: b.toolCallId, name: K.name, input: K.input, reason: I, ...ye(x) });
+        I === "approval" && q({ type: "tool-awaiting-approval", toolCallId: b.toolCallId, name: K.name, input: K.input, ...ye(x) }), eo.push({ id: b.id, toolCallId: b.toolCallId, kind: I }), It.push({ toolCallId: b.toolCallId, name: K.name, input: K.input, reason: I, ...ye(x) });
       }
     else {
       const b = M.outcome, I = Array.isArray(b?.pendingToolCallIds) ? new Set(b.pendingToolCallIds.filter((K) => typeof K == "string")) : void 0;
       for (const [K, x] of F) {
         if (ne.has(K)) continue;
-        b?.type !== "cancelled" && (I ? I.has(K) : L.has(x.name)) ? Rt.push({ toolCallId: K, name: x.name, input: x.input, reason: "external", ...ye(x.owner) }) : q({ type: "tool-aborted", toolCallId: K, ...ye(x.owner) });
+        b?.type !== "cancelled" && (I ? I.has(K) : L.has(x.name)) ? It.push({ toolCallId: K, name: x.name, input: x.input, reason: "external", ...ye(x.owner) }) : q({ type: "tool-aborted", toolCallId: K, ...ye(x.owner) });
       }
     }
     for (const [b, I] of [...ve].reverse())
-      I.open && Xt(b, Rt.some((K) => K.agentId === b) ? "waiting" : "done");
-    if (Rt.length > 0) {
-      const b = On.map((x) => ({ id: x, toolCallId: "", kind: "unanswerable" })), I = Rt.filter((x) => x.agentId).map((x) => [x.toolCallId, x.agentId]), K = {
+      I.open && Xt(b, It.some((K) => K.agentId === b) ? "waiting" : "done");
+    if (It.length > 0) {
+      const b = On.map((x) => ({ id: x, toolCallId: "", kind: "unanswerable" })), I = It.filter((x) => x.agentId).map((x) => [x.toolCallId, x.agentId]), K = {
         v: 1,
         threadId: g,
         runId: M.runId,
@@ -21620,7 +21638,7 @@ function fb(n) {
         ...Q.records().length ? { subagents: Q.records(j) } : {},
         ...Be ? { plan: { id: Qi, steps: Be.steps, status: Object.fromEntries(Be.status) } } : {}
       };
-      c.suspended = !0, q({ type: "run-suspended", pending: Rt, ...E ? { usage: E } : {}, ticket: JSON.stringify(K) });
+      c.suspended = !0, q({ type: "run-suspended", pending: It, ...E ? { usage: E } : {}, ticket: JSON.stringify(K) });
     } else
       On.length && c.stable && Un(o, g, On), q({ type: "run-done", ...E ? { usage: E } : {} });
     return E;
@@ -21637,12 +21655,12 @@ function fb(n) {
 function Pi() {
   return { async: !1, breaks: !1, extensions: null, gfm: !0, hooks: null, pedantic: !1, renderer: null, silent: !1, tokenizer: null, walkTokens: null };
 }
-var Et = Pi();
+var Tt = Pi();
 function Ud(n) {
-  Et = n;
+  Tt = n;
 }
-var bt = { exec: () => null };
-function gt(n) {
+var vt = { exec: () => null };
+function mt(n) {
   let e = [];
   return (t) => {
     let s = Math.max(0, Math.min(3, t - 1)), r = e[s];
@@ -21662,8 +21680,8 @@ var zd = ((n = "") => {
   } catch {
     return !1;
   }
-})(), Se = { codeRemoveIndent: /^(?: {0,3}\t| {1,4})/gm, outputLinkReplace: /\\([\[\]])/g, indentCodeCompensation: /^(\s+)(?:```)/, beginningSpace: /^\s+/, endingHash: /#$/, startingSpaceChar: /^ /, endingSpaceChar: / $/, endingSpaceTabChar: /[ \t]$/, nonSpaceChar: /[^ ]/, newLineCharGlobal: /\n/g, tabCharGlobal: /\t/g, leadingSpaceTab: /^[ \t]+/, multipleSpaceGlobal: /\s+/g, blankLine: /^[ \t]*$/, doubleBlankLine: /\n[ \t]*\n[ \t]*$/, blockquoteStart: /^ {0,3}>/, blockquoteSetextReplace: /\n {0,3}((?:=+|-+)[ \t]*)(?=\n|$)/g, blockquoteSetextReplace2: /^ {0,3}>[ \t]?/gm, blockquoteMarkerWhitespace: /^( {0,3}>)([ \t]+)/gm, listReplaceNesting: /^ {1,4}(?=( {4})*[^ ])/g, listIsTask: /^\[[ xX]\][ \t]+\S/, listReplaceTask: /^\[[ xX]\][ \t]+/, listTaskCheckbox: /\[[ xX]\]/, anyLine: /\n.*\n/, hrefBrackets: /^<(.*)>$/, tableDelimiter: /[:|]/, tableAlignChars: /^\||\| *$/g, tableRowBlankLine: /\n[ \t]*$/, tableAlignRight: /^ *-+: *$/, tableAlignCenter: /^ *:-+: *$/, tableAlignLeft: /^ *:-+ *$/, startATag: /^<a /i, endATag: /^<\/a>/i, startPreScriptTag: /^<(pre|code|kbd|script)(\s|>)/i, endPreScriptTag: /^<\/(pre|code|kbd|script)(\s|>)/i, startAngleBracket: /^</, endAngleBracket: />$/, pedanticHrefTitle: /^([^'"]*[^\s])\s+(['"])(.*)\2/, unicodeAlphaNumeric: /[\p{L}\p{N}]/u, numericCharacterReference: /&#(?:(\d{1,7})|[Xx]([A-Fa-f0-9]{1,6}));/, numericCharacterReferenceOrAmpersand: /&#(?:(\d{1,7})|[Xx]([A-Fa-f0-9]{1,6}));|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g, escapeTest: /[&<>"']/, escapeReplace: /[&<>"']/g, escapeTestNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/, escapeReplaceNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g, caret: /(^|[^\[])\^/g, percentDecode: /%25/g, findPipe: /\|/g, splitPipe: / \|/, slashPipe: /\\\|/g, carriageReturn: /\r\n|\r/g, spaceLine: /^ +$/gm, notSpaceStart: /^\S*/, endingNewline: /\n$/, listItemRegex: (n) => new RegExp(`^( {0,3}${n})((?:[	 ][^\\n]*)?(?:\\n|$))`), nextBulletRegex: gt((n) => new RegExp(`^ {0,${n}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`)), hrRegex: gt((n) => new RegExp(`^ {0,${n}}((?:-[ 	]*){3,}|(?:_[ 	]*){3,}|(?:\\*[ 	]*){3,})(?:\\n+|$)`)), fencesBeginRegex: gt((n) => new RegExp(`^ {0,${n}}(?:\`\`\`|~~~)`)), headingBeginRegex: gt((n) => new RegExp(`^ {0,${n}}#{1,6}(?:\\s|$)`)), pedanticHeadingBeginRegex: gt((n) => new RegExp(`^ {0,${n}}#`)), htmlBeginRegex: gt((n) => new RegExp(`^ {0,${n}}(?:</?(?:${Ln})(?: +|$|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)`, "i")), blockquoteBeginRegex: gt((n) => new RegExp(`^ {0,${n}}>`)) }, gb = /^(?:[ \t]*(?:\n|$))+/, mb = /^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/, _b = /^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}(?:(?=`)\1`*|(?=~)\1~*) *(?=\n|$)|$)/, In = /^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/, bb = /^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/, $i = / {0,3}(?:[*+-]|\d{1,9}[.)])/, Gd = /^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?!\s*?\n|bull |fences|blockquote|heading|hr|html|table))+?)\n {0,3}(=+|-+)[ \t]*(?:\n+|$)/, jd = X(Gd).replace(/bull/g, $i).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}(?:\s|$)/).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/\|table/g, "").getRegex(), vb = X(Gd).replace(/bull/g, $i).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}(?:\s|$)/).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/table/g, / {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).getRegex(), Di = /^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table|[ \t]+\n)[^\n]+)*)/, yb = /^[^\n]+/, Bi = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+/, wb = X(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label", Bi).replace("title", /(?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\\n]|\n(?!\n))*'|\((?:\\[\s\S]|[^()\\])*\))/).getRegex(), Ab = X(/^(bull)([ \t][^\n]*?)?(?:\n|$)/).replace(/bull/g, $i).getRegex(), Ln = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul", qi = /<!--(?:-?>|[\s\S]*?(?:-->|$))/, kb = X("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n*|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>[^\\n]*\\n*|$)|<![A-Z][\\s\\S]*?(?:>[^\\n]*\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>[^\\n]*\\n*|$)|</?(tag)(?:[ \\t]+|\\n|/?>|$)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!(?:script|pre|style|textarea)(?![a-z0-9-]))([a-z][a-z0-9-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</[a-z][a-z0-9-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))", "i").replace("comment", qi).replace("tag", Ln).replace("attribute", / +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex(), Kd = (n) => X(Di).replace("hr", In).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("|table", "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", n).replace("html", " {0,3}(?:</?(?:tag)(?: +|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", Ln).getRegex(), Sb = Kd(/ {0,3}(?:[*+-]|1[.)])[ \t]+[^ \t\n]/), Cb = Kd(/ {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|\n|$)/), Eb = X(/^( {0,3}> ?(?:(?![ \t]*(?:\n|$))(paragraph)|[^\n]*)(?:\n|$))+/).replace("paragraph", Cb).getRegex(), Hi = { blockquote: Eb, code: mb, def: wb, fences: _b, heading: bb, hr: In, html: kb, lheading: jd, list: Ab, newline: gb, paragraph: Sb, table: bt, text: yb }, pl = X("^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr", In).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("blockquote", " {0,3}>").replace("code", "(?: {4}| {0,3}	)[^\\n]").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", " {0,3}(?:[*+-]|1[.)])[ \\t]").replace("html", " {0,3}(?:</?(?:tag)(?: +|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", Ln).getRegex(), Tb = { ...Hi, lheading: vb, table: pl, paragraph: X(Di).replace("hr", In).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("table", pl).replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", " {0,3}(?:[*+-]|1[.)])[ \\t]+[^ \\t\\n]").replace("html", " {0,3}(?:</?(?:tag)(?: +|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", Ln).getRegex() }, xb = { ...Hi, html: X(`^ *(?:comment(?: *\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1>(?: *\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?>(?: *\\n{2,}|\\s*$))`).replace("comment", qi).replace(/tag/g, "(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(), def: /^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/, heading: /^(#{1,6})(.*)(?:\n+|$)/, fences: bt, lheading: /^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/, paragraph: X(Di).replace("hr", In).replace("heading", ` *#{1,6} *[^
-]`).replace("lheading", jd).replace("|table", "").replace("blockquote", " {0,3}>").replace("|fences", "").replace("|list", "").replace("|html", "").replace("|tag", "").getRegex() }, Rb = /^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/, Ib = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/, Vd = /^( {2,}|\\)\n(?!\s*$)[ \t]*/, Lb = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/, Ze = /[\p{P}\p{S}]/u, Vt = /[\s\p{P}\p{S}]/u, Mn = /[^\s\p{P}\p{S}]/u, Mb = X(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, Vt).getRegex(), Ob = /[\p{Pi}\p{Ps}"']/u, Qd = /(?!~)[\p{P}\p{S}]/u, Nb = /(?!~)[\s\p{P}\p{S}]/u, Pb = /(?:[^\s\p{P}\p{S}]|~)/u, $b = X(/link|precode-code|html/, "g").replace("link", /\[(?:[^\[\]`]|(?<a>`+)[^`]+\k<a>(?!`))*?\]\((?:\\[\s\S]|[^\\\(\)]|\((?:\\[\s\S]|[^\\\(\)])*\))*\)/).replace("precode-", zd ? "(?<!`)()" : "(^^|[^`])").replace("code", /(?<b>`+)[^`]+\k<b>(?!`)/).replace("html", /<(?! )[^<>]*?>/).getRegex(), Xd = /^(?:\*+(?:((?!\*)punct)|([^\s*]))?)|^_+(?:((?!_)punct)|([^\s_]))?/, Db = X(Xd, "u").replace(/punct/g, Ze).getRegex(), Bb = X(Xd, "u").replace(/punct/g, Qd).getRegex(), qb = /^(?:\*+(?:((?!\*)(?!openQuote)punct)|([^\s*]))?)|^_+(?:((?!_)(?!openQuote)punct)|([^\s_]))?/, Hb = X(qb, "u").replace(/openQuote/g, Ob).replace(/punct/g, Ze).getRegex(), Yd = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)", Fb = X(Yd, "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Ze).getRegex(), Wb = X(Yd, "gu").replace(/notPunctSpace/g, Pb).replace(/punctSpace/g, Nb).replace(/punct/g, Qd).getRegex(), Ub = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)[\\s](\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|(?:(?!\\*)punct|notPunctSpace)(\\*+)(?!\\*)(?=notPunctSpace)", zb = X(Ub, "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Ze).getRegex(), Gb = X("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)", "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Ze).getRegex(), jb = "^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)[\\s](_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)|(?:(?!_)punct|notPunctSpace)(_+)(?!_)(?=notPunctSpace)", Kb = X(jb, "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Ze).getRegex(), Vb = X(/^~~?(?:((?!~)punct)|[^\s~])/, "u").replace(/punct/g, Ze).getRegex(), Qb = "^[^~]+(?=[^~])|(?!~)punct(~~?)(?=[\\s]|$)|notPunctSpace(~~?)(?!~)(?=punctSpace|$)|(?!~)punctSpace(~~?)(?=notPunctSpace)|[\\s](~~?)(?!~)(?=punct)|(?!~)punct(~~?)(?!~)(?=punct)|notPunctSpace(~~?)(?=notPunctSpace)", Xb = X(Qb, "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Ze).getRegex(), Yb = X(/\\(punct)/, "gu").replace(/punct/g, Ze).getRegex(), Zb = X(/(`+)(?:[^`]|[^`][\s\S]*?[^`])\1(?!`)|`+|\\(punct)/, "gu").replace(/punct/g, Ze).getRegex(), Jb = X(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(), ev = X(qi).replace("(?:-->|$)", "-->").getRegex(), tv = X("^comment|^</[a-zA-Z][a-zA-Z0-9-]*\\s*>|^<[a-zA-Z][a-zA-Z0-9-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment", ev).replace("attribute", /\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(), Zd = /\[(?:\\[\s\S]|[^\[\]\\])*\]/, _s = X(/(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\])|[^\[\]\\`])*?/).replace("brackets", Zd).getRegex(), nv = X(/^!?\[(label)\]\([ \t\n]*(href)(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?[ \t\n]*\)/).replace("label", _s).replace("href", /<(?:\\.|[^\n<>\\])+>|[^ \t\n\x00-\x1f]+|(?=\))/).replace("title", /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^)\\])*\)/).getRegex(), sv = X(/^!?\[(label)\]\[(ref)\]/).replace("label", _s).replace("ref", Bi).getRegex(), rv = X(/^!?\[(ref)\](?:\[\])?/).replace("ref", Bi).getRegex(), fl = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\]){1,999}/, iv = X(/(?:[^\[\]\\`]*(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\]))){0,999}?[^\[\]\\`]*?/).replace("brackets", Zd).getRegex(), ov = X("reflink|nolink(?!\\()", "g").replace("reflink", X(/^!?\[(label)\]\[(ref)\]/).replace("label", iv).replace("ref", fl).getRegex()).replace("nolink", X(/^!?\[(ref)\](?:\[\])?/).replace("ref", fl).getRegex()).getRegex(), gl = /[hH][tT][tT][pP][sS]?|[fF][tT][pP]/, av = /[A-Za-z0-9._+-]+@[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/, lv = X(/(?:mailto:email|xmpp:email(?:\/[A-Za-z0-9@.]+)?)/).replace(/email/g, av).getRegex(), Fi = { _backpedal: bt, anyPunctuation: Yb, anyPunctuationOutsideCode: Zb, autolink: Jb, blockSkip: $b, br: Vd, code: Ib, del: bt, delLDelim: bt, delRDelim: bt, emStrongLDelim: Db, emStrongRDelimAst: Fb, emStrongRDelimUnd: Gb, escape: Rb, link: nv, nolink: rv, punctuation: Mb, reflink: sv, reflinkSearch: ov, tag: tv, text: Lb, url: bt }, cv = { ...Fi, emStrongLDelim: Hb, emStrongRDelimAst: zb, emStrongRDelimUnd: Kb, link: X(/^!?\[(label)\]\((.*?)\)/).replace("label", _s).getRegex(), reflink: X(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label", _s).getRegex() }, ti = { ...Fi, emStrongRDelimAst: Wb, emStrongLDelim: Bb, delLDelim: Vb, delRDelim: Xb, url: X(/^emailProtocol|^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/).replace("emailProtocol", lv).replace("protocol", gl).replace("email", /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/).getRegex(), _backpedal: /(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/, del: /^(~~?)(?=[^\s~])((?:\\[\s\S]|[^\\])*?(?:\\[\s\S]|[^\s~\\]))\1(?=[^~]|$)/, text: X(/^(?:[^a-zA-Z0-9](?=emailProtocol)|(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocol:\/\/|wwwStart|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9](?=emailProtocol)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@))))/).replace("protocol", gl).replace(/emailProtocol/g, /(?:mailto|xmpp):/).replace("wwwStart", zd ? "(?<![^\\s*_~(])www\\." : "www\\.").getRegex() }, dv = { ...ti, br: X(Vd).replace("{2,}", "*").getRegex(), text: X(ti.text).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex() }, zn = { normal: Hi, gfm: Tb, pedantic: xb }, ln = { normal: Fi, gfm: ti, breaks: dv, pedantic: cv }, uv = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }, ml = (n) => uv[n];
+})(), Se = { codeRemoveIndent: /^(?: {0,3}\t| {1,4})/gm, outputLinkReplace: /\\([\[\]])/g, indentCodeCompensation: /^(\s+)(?:```)/, beginningSpace: /^\s+/, endingHash: /#$/, startingSpaceChar: /^ /, endingSpaceChar: / $/, endingSpaceTabChar: /[ \t]$/, nonSpaceChar: /[^ ]/, newLineCharGlobal: /\n/g, tabCharGlobal: /\t/g, leadingSpaceTab: /^[ \t]+/, multipleSpaceGlobal: /\s+/g, blankLine: /^[ \t]*$/, doubleBlankLine: /\n[ \t]*\n[ \t]*$/, blockquoteStart: /^ {0,3}>/, blockquoteSetextReplace: /\n {0,3}((?:=+|-+)[ \t]*)(?=\n|$)/g, blockquoteSetextReplace2: /^ {0,3}>[ \t]?/gm, blockquoteMarkerWhitespace: /^( {0,3}>)([ \t]+)/gm, listReplaceNesting: /^ {1,4}(?=( {4})*[^ ])/g, listIsTask: /^\[[ xX]\][ \t]+\S/, listReplaceTask: /^\[[ xX]\][ \t]+/, listTaskCheckbox: /\[[ xX]\]/, anyLine: /\n.*\n/, hrefBrackets: /^<(.*)>$/, tableDelimiter: /[:|]/, tableAlignChars: /^\||\| *$/g, tableRowBlankLine: /\n[ \t]*$/, tableAlignRight: /^ *-+: *$/, tableAlignCenter: /^ *:-+: *$/, tableAlignLeft: /^ *:-+ *$/, startATag: /^<a /i, endATag: /^<\/a>/i, startPreScriptTag: /^<(pre|code|kbd|script)(\s|>)/i, endPreScriptTag: /^<\/(pre|code|kbd|script)(\s|>)/i, startAngleBracket: /^</, endAngleBracket: />$/, pedanticHrefTitle: /^([^'"]*[^\s])\s+(['"])(.*)\2/, unicodeAlphaNumeric: /[\p{L}\p{N}]/u, numericCharacterReference: /&#(?:(\d{1,7})|[Xx]([A-Fa-f0-9]{1,6}));/, numericCharacterReferenceOrAmpersand: /&#(?:(\d{1,7})|[Xx]([A-Fa-f0-9]{1,6}));|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g, escapeTest: /[&<>"']/, escapeReplace: /[&<>"']/g, escapeTestNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/, escapeReplaceNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g, caret: /(^|[^\[])\^/g, percentDecode: /%25/g, findPipe: /\|/g, splitPipe: / \|/, slashPipe: /\\\|/g, carriageReturn: /\r\n|\r/g, spaceLine: /^ +$/gm, notSpaceStart: /^\S*/, endingNewline: /\n$/, listItemRegex: (n) => new RegExp(`^( {0,3}${n})((?:[	 ][^\\n]*)?(?:\\n|$))`), nextBulletRegex: mt((n) => new RegExp(`^ {0,${n}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`)), hrRegex: mt((n) => new RegExp(`^ {0,${n}}((?:-[ 	]*){3,}|(?:_[ 	]*){3,}|(?:\\*[ 	]*){3,})(?:\\n+|$)`)), fencesBeginRegex: mt((n) => new RegExp(`^ {0,${n}}(?:\`\`\`|~~~)`)), headingBeginRegex: mt((n) => new RegExp(`^ {0,${n}}#{1,6}(?:\\s|$)`)), pedanticHeadingBeginRegex: mt((n) => new RegExp(`^ {0,${n}}#`)), htmlBeginRegex: mt((n) => new RegExp(`^ {0,${n}}(?:</?(?:${Ln})(?: +|$|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)`, "i")), blockquoteBeginRegex: mt((n) => new RegExp(`^ {0,${n}}>`)) }, gb = /^(?:[ \t]*(?:\n|$))+/, mb = /^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/, _b = /^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}(?:(?=`)\1`*|(?=~)\1~*) *(?=\n|$)|$)/, In = /^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/, bb = /^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/, $i = / {0,3}(?:[*+-]|\d{1,9}[.)])/, Gd = /^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?!\s*?\n|bull |fences|blockquote|heading|hr|html|table))+?)\n {0,3}(=+|-+)[ \t]*(?:\n+|$)/, jd = X(Gd).replace(/bull/g, $i).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}(?:\s|$)/).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/\|table/g, "").getRegex(), vb = X(Gd).replace(/bull/g, $i).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}(?:\s|$)/).replace(/hr/g, / {0,3}(?:(?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/table/g, / {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).getRegex(), Di = /^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table|[ \t]+\n)[^\n]+)*)/, yb = /^[^\n]+/, Bi = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\\n]|\n(?![ \t]*\n))+/, wb = X(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label", Bi).replace("title", /(?:"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\\n]|\n(?!\n))*'|\((?:\\[\s\S]|[^()\\])*\))/).getRegex(), Ab = X(/^(bull)([ \t][^\n]*?)?(?:\n|$)/).replace(/bull/g, $i).getRegex(), Ln = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul", qi = /<!--(?:-?>|[\s\S]*?(?:-->|$))/, kb = X("^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n*|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>[^\\n]*\\n*|$)|<![A-Z][\\s\\S]*?(?:>[^\\n]*\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>[^\\n]*\\n*|$)|</?(tag)(?:[ \\t]+|\\n|/?>|$)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!(?:script|pre|style|textarea)(?![a-z0-9-]))([a-z][a-z0-9-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</[a-z][a-z0-9-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))", "i").replace("comment", qi).replace("tag", Ln).replace("attribute", / +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex(), Kd = (n) => X(Di).replace("hr", In).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("|table", "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", n).replace("html", " {0,3}(?:</?(?:tag)(?: +|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", Ln).getRegex(), Sb = Kd(/ {0,3}(?:[*+-]|1[.)])[ \t]+[^ \t\n]/), Cb = Kd(/ {0,3}(?:[*+-]|\d{1,9}[.)])(?:[ \t]|\n|$)/), Eb = X(/^( {0,3}> ?(?:(?![ \t]*(?:\n|$))(paragraph)|[^\n]*)(?:\n|$))+/).replace("paragraph", Cb).getRegex(), Hi = { blockquote: Eb, code: mb, def: wb, fences: _b, heading: bb, hr: In, html: kb, lheading: jd, list: Ab, newline: gb, paragraph: Sb, table: vt, text: yb }, pl = X("^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)").replace("hr", In).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("blockquote", " {0,3}>").replace("code", "(?: {4}| {0,3}	)[^\\n]").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", " {0,3}(?:[*+-]|1[.)])[ \\t]").replace("html", " {0,3}(?:</?(?:tag)(?: +|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", Ln).getRegex(), Tb = { ...Hi, lheading: vb, table: pl, paragraph: X(Di).replace("hr", In).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("table", pl).replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*(?:\\n|$))|~~~)[^\\n]*(?:\\n|$)").replace("list", " {0,3}(?:[*+-]|1[.)])[ \\t]+[^ \\t\\n]").replace("html", " {0,3}(?:</?(?:tag)(?: +|\\n|/?>)|<(?:(?:script|pre|style|textarea)(?:[\\s>]|$)|!--)|<\\?|<![A-Za-z]|<!\\[CDATA\\[)").replace("tag", Ln).getRegex() }, xb = { ...Hi, html: X(`^ *(?:comment(?: *\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1>(?: *\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?>(?: *\\n{2,}|\\s*$))`).replace("comment", qi).replace(/tag/g, "(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(), def: /^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/, heading: /^(#{1,6})(.*)(?:\n+|$)/, fences: vt, lheading: /^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/, paragraph: X(Di).replace("hr", In).replace("heading", ` *#{1,6} *[^
+]`).replace("lheading", jd).replace("|table", "").replace("blockquote", " {0,3}>").replace("|fences", "").replace("|list", "").replace("|html", "").replace("|tag", "").getRegex() }, Rb = /^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/, Ib = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/, Vd = /^( {2,}|\\)\n(?!\s*$)[ \t]*/, Lb = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/, Je = /[\p{P}\p{S}]/u, Vt = /[\s\p{P}\p{S}]/u, Mn = /[^\s\p{P}\p{S}]/u, Mb = X(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, Vt).getRegex(), Ob = /[\p{Pi}\p{Ps}"']/u, Qd = /(?!~)[\p{P}\p{S}]/u, Nb = /(?!~)[\s\p{P}\p{S}]/u, Pb = /(?:[^\s\p{P}\p{S}]|~)/u, $b = X(/link|precode-code|html/, "g").replace("link", /\[(?:[^\[\]`]|(?<a>`+)[^`]+\k<a>(?!`))*?\]\((?:\\[\s\S]|[^\\\(\)]|\((?:\\[\s\S]|[^\\\(\)])*\))*\)/).replace("precode-", zd ? "(?<!`)()" : "(^^|[^`])").replace("code", /(?<b>`+)[^`]+\k<b>(?!`)/).replace("html", /<(?! )[^<>]*?>/).getRegex(), Xd = /^(?:\*+(?:((?!\*)punct)|([^\s*]))?)|^_+(?:((?!_)punct)|([^\s_]))?/, Db = X(Xd, "u").replace(/punct/g, Je).getRegex(), Bb = X(Xd, "u").replace(/punct/g, Qd).getRegex(), qb = /^(?:\*+(?:((?!\*)(?!openQuote)punct)|([^\s*]))?)|^_+(?:((?!_)(?!openQuote)punct)|([^\s_]))?/, Hb = X(qb, "u").replace(/openQuote/g, Ob).replace(/punct/g, Je).getRegex(), Yd = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)", Fb = X(Yd, "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Je).getRegex(), Wb = X(Yd, "gu").replace(/notPunctSpace/g, Pb).replace(/punctSpace/g, Nb).replace(/punct/g, Qd).getRegex(), Ub = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)[\\s](\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|(?:(?!\\*)punct|notPunctSpace)(\\*+)(?!\\*)(?=notPunctSpace)", zb = X(Ub, "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Je).getRegex(), Gb = X("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)", "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Je).getRegex(), jb = "^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)[\\s](_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)|(?:(?!_)punct|notPunctSpace)(_+)(?!_)(?=notPunctSpace)", Kb = X(jb, "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Je).getRegex(), Vb = X(/^~~?(?:((?!~)punct)|[^\s~])/, "u").replace(/punct/g, Je).getRegex(), Qb = "^[^~]+(?=[^~])|(?!~)punct(~~?)(?=[\\s]|$)|notPunctSpace(~~?)(?!~)(?=punctSpace|$)|(?!~)punctSpace(~~?)(?=notPunctSpace)|[\\s](~~?)(?!~)(?=punct)|(?!~)punct(~~?)(?!~)(?=punct)|notPunctSpace(~~?)(?=notPunctSpace)", Xb = X(Qb, "gu").replace(/notPunctSpace/g, Mn).replace(/punctSpace/g, Vt).replace(/punct/g, Je).getRegex(), Yb = X(/\\(punct)/, "gu").replace(/punct/g, Je).getRegex(), Zb = X(/(`+)(?:[^`]|[^`][\s\S]*?[^`])\1(?!`)|`+|\\(punct)/, "gu").replace(/punct/g, Je).getRegex(), Jb = X(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex(), ev = X(qi).replace("(?:-->|$)", "-->").getRegex(), tv = X("^comment|^</[a-zA-Z][a-zA-Z0-9-]*\\s*>|^<[a-zA-Z][a-zA-Z0-9-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>").replace("comment", ev).replace("attribute", /\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex(), Zd = /\[(?:\\[\s\S]|[^\[\]\\])*\]/, _s = X(/(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\])|[^\[\]\\`])*?/).replace("brackets", Zd).getRegex(), nv = X(/^!?\[(label)\]\([ \t\n]*(href)(?:(?:[ \t]+(?:\n[ \t]*)?|\n[ \t]*)(title))?[ \t\n]*\)/).replace("label", _s).replace("href", /<(?:\\.|[^\n<>\\])+>|[^ \t\n\x00-\x1f]+|(?=\))/).replace("title", /"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|\((?:\\[\s\S]|[^)\\])*\)/).getRegex(), sv = X(/^!?\[(label)\]\[(ref)\]/).replace("label", _s).replace("ref", Bi).getRegex(), rv = X(/^!?\[(ref)\](?:\[\])?/).replace("ref", Bi).getRegex(), fl = /(?!\s*\])(?:\\[\s\S]|[^\[\]\\]){1,999}/, iv = X(/(?:[^\[\]\\`]*(?:\[(?:brackets|\\[\s\S]|[^\[\]\\])*\]|\\[\s\S]|`+(?!`)[^`]*?`+(?!`)|``+(?=\]))){0,999}?[^\[\]\\`]*?/).replace("brackets", Zd).getRegex(), ov = X("reflink|nolink(?!\\()", "g").replace("reflink", X(/^!?\[(label)\]\[(ref)\]/).replace("label", iv).replace("ref", fl).getRegex()).replace("nolink", X(/^!?\[(ref)\](?:\[\])?/).replace("ref", fl).getRegex()).getRegex(), gl = /[hH][tT][tT][pP][sS]?|[fF][tT][pP]/, av = /[A-Za-z0-9._+-]+@[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/, lv = X(/(?:mailto:email|xmpp:email(?:\/[A-Za-z0-9@.]+)?)/).replace(/email/g, av).getRegex(), Fi = { _backpedal: vt, anyPunctuation: Yb, anyPunctuationOutsideCode: Zb, autolink: Jb, blockSkip: $b, br: Vd, code: Ib, del: vt, delLDelim: vt, delRDelim: vt, emStrongLDelim: Db, emStrongRDelimAst: Fb, emStrongRDelimUnd: Gb, escape: Rb, link: nv, nolink: rv, punctuation: Mb, reflink: sv, reflinkSearch: ov, tag: tv, text: Lb, url: vt }, cv = { ...Fi, emStrongLDelim: Hb, emStrongRDelimAst: zb, emStrongRDelimUnd: Kb, link: X(/^!?\[(label)\]\((.*?)\)/).replace("label", _s).getRegex(), reflink: X(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label", _s).getRegex() }, ti = { ...Fi, emStrongRDelimAst: Wb, emStrongLDelim: Bb, delLDelim: Vb, delRDelim: Xb, url: X(/^emailProtocol|^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/).replace("emailProtocol", lv).replace("protocol", gl).replace("email", /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/).getRegex(), _backpedal: /(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/, del: /^(~~?)(?=[^\s~])((?:\\[\s\S]|[^\\])*?(?:\\[\s\S]|[^\s~\\]))\1(?=[^~]|$)/, text: X(/^(?:[^a-zA-Z0-9](?=emailProtocol)|(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocol:\/\/|wwwStart|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9](?=emailProtocol)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@))))/).replace("protocol", gl).replace(/emailProtocol/g, /(?:mailto|xmpp):/).replace("wwwStart", zd ? "(?<![^\\s*_~(])www\\." : "www\\.").getRegex() }, dv = { ...ti, br: X(Vd).replace("{2,}", "*").getRegex(), text: X(ti.text).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex() }, zn = { normal: Hi, gfm: Tb, pedantic: xb }, ln = { normal: Fi, gfm: ti, breaks: dv, pedantic: cv }, uv = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }, ml = (n) => uv[n];
 function qe(n, e) {
   if (e) {
     if (Se.escapeTest.test(n)) return n.replace(Se.escapeReplace, ml);
@@ -21814,7 +21832,7 @@ var Wt = class {
   rules;
   lexer;
   constructor(e) {
-    this.options = e || Et;
+    this.options = e || Tt;
   }
   space(e) {
     let t = this.rules.block.newline.exec(e);
@@ -22177,7 +22195,7 @@ ${_}`) ? `    ${P.replace(/^ {0,3}/, "")}` : _;
   inlineQueue;
   tokenizer;
   constructor(e) {
-    this.tokens = [], this.tokens.links = /* @__PURE__ */ Object.create(null), this.options = e || Et, this.options.tokenizer = this.options.tokenizer || new Wt(), this.tokenizer = this.options.tokenizer, this.tokenizer.options = this.options, this.tokenizer.lexer = this, this.inlineQueue = [], this.state = { inLink: !1, inRawBlock: !1, linkEmitted: !1, linkParenPossible: !0, top: !0 };
+    this.tokens = [], this.tokens.links = /* @__PURE__ */ Object.create(null), this.options = e || Tt, this.options.tokenizer = this.options.tokenizer || new Wt(), this.tokenizer = this.options.tokenizer, this.tokenizer.options = this.options, this.tokenizer.lexer = this, this.inlineQueue = [], this.state = { inLink: !1, inRawBlock: !1, linkEmitted: !1, linkParenPossible: !0, top: !0 };
     let t = { other: Se, block: zn.normal, inline: ln.normal };
     this.options.pedantic ? (t.block = zn.pedantic, t.inline = ln.pedantic) : this.options.gfm && (t.block = zn.gfm, this.options.breaks ? t.inline = ln.breaks : t.inline = ln.gfm), this.tokenizer.rules = t;
   }
@@ -22431,7 +22449,7 @@ ${_}`) ? `    ${P.replace(/^ {0,3}/, "")}` : _;
   options;
   parser;
   constructor(e) {
-    this.options = e || Et;
+    this.options = e || Tt;
   }
   space(e) {
     return "";
@@ -22581,7 +22599,7 @@ ${e}</tr>
   renderer;
   textRenderer;
   constructor(e) {
-    this.options = e || Et, this.options.renderer = this.options.renderer || new vs(), this.renderer = this.options.renderer, this.renderer.options = this.options, this.renderer.parser = this, this.textRenderer = new Ui(), this.textRenderer.parser = this;
+    this.options = e || Tt, this.options.renderer = this.options.renderer || new vs(), this.renderer = this.options.renderer, this.renderer.options = this.options, this.renderer.parser = this, this.textRenderer = new Ui(), this.textRenderer.parser = this;
   }
   static parse(e, t) {
     return new si(t).parse(e);
@@ -22731,7 +22749,7 @@ ${e}</tr>
   options;
   block;
   constructor(e) {
-    this.options = e || Et;
+    this.options = e || Tt;
   }
   static passThroughHooks = /* @__PURE__ */ new Set(["preprocess", "postprocess", "processAllTokens", "emStrongMask"]);
   static passThroughHooksRespectAsync = /* @__PURE__ */ new Set(["preprocess", "postprocess", "processAllTokens"]);
@@ -22918,23 +22936,23 @@ Please report this to https://github.com/markedjs/marked.`, e) {
       throw s;
     };
   }
-}, St = new ri();
+}, Ct = new ri();
 function ce(n, e) {
-  return St.parse(n, e);
+  return Ct.parse(n, e);
 }
 ce.options = ce.setOptions = function(n) {
-  return St.setOptions(n), ce.defaults = St.defaults, Ud(ce.defaults), ce;
+  return Ct.setOptions(n), ce.defaults = Ct.defaults, Ud(ce.defaults), ce;
 };
 ce.getDefaults = Pi;
-ce.defaults = Et;
+ce.defaults = Tt;
 function bv(...n) {
-  return St.use(...n), ce.defaults = St.defaults, Ud(ce.defaults), ce;
+  return Ct.use(...n), ce.defaults = Ct.defaults, Ud(ce.defaults), ce;
 }
 ce.use = bv;
 ce.walkTokens = function(n, e) {
-  return St.walkTokens(n, e);
+  return Ct.walkTokens(n, e);
 };
-ce.parseInline = St.parseInline;
+ce.parseInline = Ct.parseInline;
 ce.Parser = ze;
 ce.parser = ze.parse;
 ce.Renderer = vs;
@@ -23132,7 +23150,7 @@ var vv = Object.defineProperty, yv = Object.defineProperties, wv = Object.getOwn
 }, tu = (n, e) => e < 0 || e >= n.text.length ? !1 : (n.htmlTagMask === null && (n.htmlTagMask = n.text.includes("<") ? Qv(n) : Gi), n.htmlTagMask[e] === 1), Ne = (n, e) => qv(Fe(n), e), dt = (n, e) => Hv(Fe(n), e), Xv = /^(\s*(?:[-*+]|\d+[.)]) +)>(=?\s*[$]?\d)/gm, Yv = (n) => !n || typeof n != "string" || !n.includes(">") ? n : n.replace(Xv, (e, t, s, r) => Ne(n, r) ? e : `${t}\\>${s}`), ut = (n, { delimiter: e, markerLength: t, regex: s }) => {
   let r = n.lastIndexOf(e, n.length - 2), i = r === -1 ? n.length - 1 : r;
   return n.slice(Math.max(0, i - t + 1)).match(s);
-}, Zv = { delimiter: "*", markerLength: 2, regex: /(\*\*)([^*]*\*?)$/ }, Jv = { delimiter: "_", markerLength: 2, regex: /(__)([^_]*?)$/ }, ey = { delimiter: "*", markerLength: 3, regex: /(\*\*\*)([^*]*?)$/ }, ty = { delimiter: "*", markerLength: 1, regex: /(\*)([^*]*?)$/ }, ny = { delimiter: "_", markerLength: 1, regex: /(_)([^_]*?)$/ }, sy = { delimiter: "~", markerLength: 2, regex: /(~~)([^~]*?)$/ }, ry = { delimiter: "_", markerLength: 2, regex: /(__)([^_]+)_$/ }, iy = { delimiter: "~", markerLength: 2, regex: /(~~)([^~]+)~$/ }, Tt = /^[\s_~*`]*$/, nu = /^[\s]*[-*+][\s]+$/, oy = /[\p{L}\p{N}_]/u, ay = /^\*{4,}$/, je = (n) => {
+}, Zv = { delimiter: "*", markerLength: 2, regex: /(\*\*)([^*]*\*?)$/ }, Jv = { delimiter: "_", markerLength: 2, regex: /(__)([^_]*?)$/ }, ey = { delimiter: "*", markerLength: 3, regex: /(\*\*\*)([^*]*?)$/ }, ty = { delimiter: "*", markerLength: 1, regex: /(\*)([^*]*?)$/ }, ny = { delimiter: "_", markerLength: 1, regex: /(_)([^_]*?)$/ }, sy = { delimiter: "~", markerLength: 2, regex: /(~~)([^~]*?)$/ }, ry = { delimiter: "_", markerLength: 2, regex: /(__)([^_]+)_$/ }, iy = { delimiter: "~", markerLength: 2, regex: /(~~)([^~]+)~$/ }, xt = /^[\s_~*`]*$/, nu = /^[\s]*[-*+][\s]+$/, oy = /[\p{L}\p{N}_]/u, ay = /^\*{4,}$/, je = (n) => {
   if (!n) return !1;
   let e = n.charCodeAt(0);
   return e >= 48 && e <= 57 || e >= 65 && e <= 90 || e >= 97 && e <= 122 || e === 95 ? !0 : oy.test(n);
@@ -23226,7 +23244,7 @@ var vv = Object.defineProperty, yv = Object.defineProperties, wv = Object.getOwn
   }
   return r;
 }, by = (n, e, t) => {
-  if (!e || Tt.test(e)) return !0;
+  if (!e || xt.test(e)) return !0;
   let s = n.substring(0, t).lastIndexOf(`
 `), r = s === -1 ? 0 : s + 1, i = n.substring(r, t);
   return nu.test(i) && e.includes(`
@@ -23237,7 +23255,7 @@ var vv = Object.defineProperty, yv = Object.defineProperties, wv = Object.getOwn
   let t = e[2], s = n.lastIndexOf(e[1]);
   return Ne(n, s) || dt(n, s) || by(n, t, s) ? n : Ki(n) % 2 === 1 ? t.endsWith("*") ? `${n}*` : `${n}**` : n;
 }, yy = (n, e, t) => {
-  if (!e || Tt.test(e)) return !0;
+  if (!e || xt.test(e)) return !0;
   let s = n.substring(0, t).lastIndexOf(`
 `), r = s === -1 ? 0 : s + 1, i = n.substring(r, t);
   return nu.test(i) && e.includes(`
@@ -23270,7 +23288,7 @@ var vv = Object.defineProperty, yv = Object.defineProperties, wv = Object.getOwn
   let e = ky(n);
   if (e === -1 || Ne(n, e) || dt(n, e)) return n;
   let t = n.substring(e + 1);
-  return !t || Tt.test(t) ? n : ru(n) % 2 === 1 ? `${n}*` : n;
+  return !t || xt.test(t) ? n : ru(n) % 2 === 1 ? `${n}*` : n;
 }, iu = (n) => {
   let e = Fe(n);
   for (let t = n.indexOf("_"); t !== -1; t = n.indexOf("_", t + 1)) if (e.regions[t] === ue.PROSE && n[t - 1] !== "_" && n[t + 1] !== "_" && n[t - 1] !== "\\" && !Qt(e, t) && !ji(e, t)) {
@@ -23299,7 +23317,7 @@ var vv = Object.defineProperty, yv = Object.defineProperties, wv = Object.getOwn
   let e = iu(n);
   if (e === -1) return n;
   let t = n.substring(e + 1);
-  if (!t || Tt.test(t) || Ne(n, e) || dt(n, e)) return n;
+  if (!t || xt.test(t) || Ne(n, e) || dt(n, e)) return n;
   if (fy(n) % 2 === 1) {
     let s = Ey(n);
     return s !== null ? s : Cy(n);
@@ -23308,7 +23326,7 @@ var vv = Object.defineProperty, yv = Object.defineProperties, wv = Object.getOwn
 }, xy = (n) => {
   let e = Ki(n), t = ru(n);
   return e % 2 === 0 && t % 2 === 0;
-}, Ry = (n, e, t) => !e || Tt.test(e) || Ne(n, t) || dt(n, t) ? !0 : Os(n, t, "*"), Iy = (n) => {
+}, Ry = (n, e, t) => !e || xt.test(e) || Ne(n, t) || dt(n, t) ? !0 : Os(n, t, "*"), Iy = (n) => {
   if (ay.test(n)) return n;
   let e = ut(n, ey);
   if (!e) return n;
@@ -23329,7 +23347,7 @@ var vv = Object.defineProperty, yv = Object.defineProperties, wv = Object.getOwn
   let t = e.openSpan;
   if (!t) return n;
   let s = n.slice(t.start + t.runLength);
-  if (!s || Tt.test(s)) return n;
+  if (!s || xt.test(s)) return n;
   let r = 0, i = n.length - 1;
   for (; i >= 0 && n[i] === "`"; ) r += 1, i -= 1;
   return r >= t.runLength ? n : n + "`".repeat(t.runLength - r);
@@ -23437,7 +23455,7 @@ $$` : `${n}$$`;
   let e = ut(n, sy);
   if (e) {
     let t = e[2];
-    if (!t || Tt.test(t)) return n;
+    if (!t || xt.test(t)) return n;
     let s = n.lastIndexOf(e[1]);
     if (Ne(n, s) || dt(n, s)) return n;
     if (Rl(n) % 2 === 1) return `${n}~~`;
@@ -23781,12 +23799,12 @@ class fw {
     return this.queue(async () => this.write(this.read().filter((t) => t.id !== e)));
   }
 }
-class vt extends Error {
+class yt extends Error {
   constructor(e, t) {
     super(e), this.name = "StorageError", this.status = t;
   }
 }
-const $l = (n) => n instanceof vt && (n.status === 0 || n.status === 408 || n.status === 429 || n.status >= 500), gw = (n) => n instanceof vt && (n.status === 401 || n.status === 419), mw = (n) => new Promise((e) => setTimeout(e, n));
+const $l = (n) => n instanceof yt && (n.status === 0 || n.status === 408 || n.status === 429 || n.status >= 500), gw = (n) => n instanceof yt && (n.status === 401 || n.status === 419), mw = (n) => new Promise((e) => setTimeout(e, n));
 function _w({ messages: n, tree: e, ...t }) {
   return t;
 }
@@ -23823,12 +23841,12 @@ class bw {
         ...s ? { body: JSON.stringify(s) } : {}
       });
     } catch {
-      throw new vt(`aparté: ${e} ${r} did not reach the server.`, 0);
+      throw new yt(`aparté: ${e} ${r} did not reach the server.`, 0);
     }
     if (i.type === "opaqueredirect")
-      throw new vt(`aparté: the server redirected ${e} ${r}, as it does when nobody is signed in.`, 401);
+      throw new yt(`aparté: the server redirected ${e} ${r}, as it does when nobody is signed in.`, 401);
     if (!i.ok)
-      throw new vt(`aparté: the server answered ${i.status} to ${e} ${r}.`, i.status);
+      throw new yt(`aparté: the server answered ${i.status} to ${e} ${r}.`, i.status);
     return i;
   }
   /** Tell, once for each thing that went wrong, what is not kept. */
@@ -23851,7 +23869,7 @@ class bw {
     try {
       return await jt(await (await this.request("GET", e)).json());
     } catch (t) {
-      if (t instanceof vt && t.status === 404)
+      if (t instanceof yt && t.status === 404)
         return this.problem("gone", t, e), null;
       throw t;
     }
@@ -23921,7 +23939,7 @@ class bw {
     try {
       await this.request("DELETE", e);
     } catch (t) {
-      if (!(t instanceof vt && t.status === 404)) throw t;
+      if (!(t instanceof yt && t.status === 404)) throw t;
     }
   }
   /** A title, a pin or an archive date, without the messages travelling. */
